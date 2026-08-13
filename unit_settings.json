@@ -1,0 +1,362 @@
+[
+    {
+        "header": "Week 1",
+        "outcomes": "Introduction and data types",
+        "CalendarInfo": " Dates: 01/05/26 - 01/11/26<br> Welcome! Please take our pre-class survey on <a href=\"https://canvas.ucsd.edu/\" target=\"_blank\">Canvas</a>. See you Monday 1pm in CENTER HALL 115. Notes for class are linked below: we recommend attending class in person each day (if you can). We'll be working directly on quiz and homework questions in many classes to help you get started with problem solving. Discussion sections will include a review of the lecture material for the week and example problems. They are scheduled for Mondays at 5pm in CENTER HALL 115.",
+        "ExpandInCalendar": false,
+        "content": [
+            {
+                "name": "Notes",
+                "source": "Week1.tex"
+            },
+            {
+                "name": "Lecture Hall: CENTER 115",
+                "source": "<br><iframe height=\"600px\" width=\"100%\" src=\"https://map.concept3d.com/?id=1005#!m/163044?\" frameborder=\"0\"></iframe>"
+            },
+            {
+                "name": "(Video) Course Intro",
+                "source": "https://www.youtube.com/embed/2KbOaCLS-cQ"
+            }
+        ],
+        "Due Dates": [
+            {
+                "name": "Canvas #FinAid Quiz",
+                "link": "https://canvas.ucsd.edu/",
+                "due": "01/11/26"
+            }
+        ]
+    },
+    {
+        "header": "Week 2",
+        "outcomes": "Number representations",
+        "CalendarInfo": " Dates: 01/12/26-01/16/26",
+        "ExpandInCalendar": false,
+        "content": [
+            {
+                "name": "Notes",
+                "source": "Week2.tex"
+            },
+            {
+                "name": "Discussion Notes",
+                "source": "CSE20Discussion12_1.pdf"
+            }
+        ],
+        "Due Dates": [
+            {
+                "name": "Review Quiz",
+                "link": "https://us.prairielearn.com/pl/",
+                "due": "01/12/26"
+            },
+            {
+                "name": "hw1-definitions-and-notation-CSE20W26",
+                "due": "01/15/26 at 5pm (late submission until 8am next morning)"
+            }
+        ]
+    },
+    {
+        "header": "Week 3",
+        "outcomes": "Circuits and Propositional Logic",
+        "CalendarInfo": " Dates: 01/19/26-01/23/26.  No class on Monday 01/19/2026 in observance of Martin Luther King Jr. Day.",
+        "ExpandInCalendar": false,
+        "content": [
+            {
+                "name": "Notes",
+                "source": "Week3.tex"
+            },
+            {
+                "name": "(Video) CNF and DNF overview",
+                "source": "https://www.youtube.com/embed/I2KLt_lhzDg"
+            }
+        ],
+        "Due Dates": [
+            {
+                "name": "Review Quiz - extended due date for RQ2",
+                "link": "https://us.prairielearn.com/pl/",
+                "due": "01/26/26"
+            }
+        ]
+    },
+    {
+        "header": "Week 4",
+        "outcomes": "Predicate Logic",
+        "CalendarInfo": " Dates: 01/26/26 - 01/30/26.",
+        "ExpandInCalendar": false,
+        "content": [
+            {
+                "name": "Notes",
+                "source": "Week4.tex"
+            },
+            {
+                "name": "(Video) Example translation to predicate logic",
+                "source": "https://youtu.be/cw2nbPM0aX4"
+            }
+        ],
+        "Due Dates": [
+            {
+                "name": "Review Quiz",
+                "link": "https://us.prairielearn.com/pl/",
+                "due": "01/26/26"
+            },
+            {
+                "name": "hw2-numbers-CSE20W26",
+                "due": "01/29/26 at 5pm (late submission until 8am next morning)"
+            }
+        ]
+    },
+    {
+        "header": "Week 5",
+        "outcomes": "Proof Strategies",
+        "CalendarInfo": " Dates: 02/02/26 - 02/06/26.   Test 1 in CBTF this week.  The test covers material in Weeks 1 through Week 5.  To study for the exam, we recommend reviewing class notes (e.g. annotations linked on the class website, supplementary video from the class website), reviewing homework (and its posted sample solutions), and in particular *working examples* (extra examples in lecture notes, review quizzes, discussion examples) and getting feedback (office hours and Piazza).",
+        "ExpandInCalendar": false,
+        "content": [
+            {
+                "name": "Notes",
+                "source": "Week5.tex"
+            },
+            {
+                "name": "(Video) Set equality",
+                "source": "https://youtu.be/DMMEIHv7ftQ"
+            },
+            {
+                "name": "(Video) Subset inclusion",
+                "source": "https://youtu.be/s0LTAbEjSsc"
+            },
+            {
+                "name": "(Video) Set operations: Definitions and Venn diagrams",
+                "source": "https://youtu.be/k0_kRwZ6WBA"
+            },
+            {
+                "name": "(Video) Motivation for proofs about primes",
+                "source": "https://youtu.be/LARELuWHn6E"
+            },
+            {
+                "name": "(Video) Examples for proof strategies: Universal conditional statement",
+                "source": "https://youtu.be/zgUXEiPw9fw"
+            }
+        ],
+        "Due Dates": [
+            {
+                "name": "Test 1 Attempt 1",
+                "link": "https://prairietest.com",
+                "due": "Test 1 Testing window: 02/02/26 - 02/06/26. Sign up in advance at the CBTF."
+            },
+            {
+                "name": "Midquarter feedback",
+                "link": "https://canvas.ucsd.edu/courses/71479/quizzes/235976",
+                "due": "Opens week 5 on Canvas."
+            },
+            {
+                "name": "Review Quiz",
+                "link": "https://us.prairielearn.com/pl/",
+                "due": "02/06/26"
+            }
+        ]
+    },
+    {
+        "header": "Week 6",
+        "outcomes": "Proofs, Recursion, and Induction",
+        "CalendarInfo": " Dates: 02/09/26-02/13/26",
+        "ExpandInCalendar": false,
+        "content": [
+            {
+                "name": "Notes",
+                "source": "Week6.tex"
+            },
+            {
+                "name": "(Video) Comparing induction strategies",
+                "source": "https://youtu.be/4xAhIngGwcU"
+            },
+            {
+                "name": "(Video) Mathematical induction strategy",
+                "source": "https://youtu.be/t26yTPA5-Os"
+            },
+            {
+                "name": "(Video) Mathematical induction example",
+                "source": "https://youtu.be/3VpOoSEVm3E"
+            }
+        ],
+        "Due Dates": [
+            {
+                "name": "Review Quiz",
+                "link": "https://us.prairielearn.com/pl/",
+                "due": "02/9/26"
+            },
+            {
+                "name": "hw3-circuits-and-logic-CSE20W26",
+                "due": "02/12/26 at 5pm (late submission until 8am next morning)"
+            }
+        ]
+    },
+    {
+        "header": "Week 7",
+        "outcomes": "More recursion and induction",
+        "CalendarInfo": " Dates: 02/16/26-02/20/26. No class on Monday February 16 in observance of Presidents Day.",
+        "ExpandInCalendar": false,
+        "content": [
+            {
+                "name": "Notes",
+                "source": "Week7.tex"
+            }
+        ],
+        "Due Dates": [
+            {
+                "name": "Review Quiz",
+                "link": "https://us.prairielearn.com/pl/",
+                "due": "02/16/26"
+            }
+        ]
+    },
+    {
+        "header": "Week 8",
+        "outcomes": "Functions and Cardinality",
+        "CalendarInfo": " Dates: 02/23/26-02/27/26",
+        "ExpandInCalendar": false,
+        "content": [
+            {
+                "name": "Notes",
+                "source": "Week8.tex"
+            },
+            {
+                "name": "Discussion Notes",
+                "source": "DiscussionWeek8.pdf"
+            },
+            {
+                "name": "(Video) Functions for cardinality",
+                "source": "https://youtu.be/2-oZ8SnzNAQ"
+            },
+            {
+                "name": "(Video) All RNA strands and all Linked Lists: countably infinite",
+                "source": "https://youtu.be/3kT7IFOLqpc"
+            },
+            {
+                "name": "(Video) Diagonalization",
+                "source": "https://youtu.be/hfiPaOadWOw"
+            }
+        ],
+        "Due Dates": [
+            {
+                "name": "Review Quiz",
+                "link": "https://us.prairielearn.com/pl/",
+                "due": "02/23/26"
+            },
+            {
+                "name": "hw4-proofs-sets-recursion-CSE20W26",
+                "due": "02/26/26 at 5pm (late submission until 8am next morning)"
+            }
+        ]
+    },
+    {
+        "header": "Week 9",
+        "outcomes": "Relations and Modular Arithmetic",
+        "CalendarInfo": "Dates: 03/02/26-03/06/26.   Test 2 in CBTF this week.  The test covers material in Weeks 5 through Week 9.  To study for the exam, we recommend reviewing class notes (e.g. annotations linked on the class website, supplementary video from the class website), reviewing homework (and its posted sample solutions), and in particular *working examples* (extra examples in lecture notes, review quizzes, discussion examples) and getting feedback (office hours and Piazza).",
+        "ExpandInCalendar": true,
+        "content": [
+            {
+                "name": "Notes",
+                "source": "Week9.tex"
+            },
+            {
+                "name": "Discussion Notes",
+                "source": "DiscussionWeek9.pdf"
+            },
+            {
+                "name": "(Video) Partial orders and Hasse Diagrams",
+                "source": "https://youtu.be/sH9znwj91Cs"
+            },
+            {
+                "name": "(Video) Modular Exponentiation",
+                "source": "https://youtu.be/-33d6BnYw94"
+            }
+        ],
+        "Due Dates": [
+            {
+                "name": "Test 2 Attempt 1",
+                "link": "https://prairietest.com",
+                "due": "Second attempt testing windows for Test 1 and Test 2: 03/09/26 - 03/13/26. Sign up in advance at the CBTF."
+            },
+            {
+                "name": "Student Evaluations of Teaching",
+                "link": "https://academicaffairs.ucsd.edu/Modules/Evals",
+                "due": "03/14/26 at 8am"
+            }
+        ]
+    },
+    {
+        "header": "Week 10",
+        "outcomes": "Relations and Clustering",
+        "CalendarInfo": " Dates: 03/09/26-03/13/26",
+        "ExpandInCalendar": true,
+        "content": [
+            {
+                "name": "Notes",
+                "source": "Week10.tex"
+            },
+            {
+                "name": "Discussion Notes",
+                "source": "CSE_20_Week_10_Discussion.pdf"
+            },
+            {
+                "name": "(Video) Diffie-Hellman and cryptography",
+                "source": "https://youtu.be/oKOwGlevpyg"
+            }
+        ],
+        "Due Dates": [
+            {
+                "name": "CBTF Attempt 2 tests",
+                "link": "https://prairietest.com",
+                "due": "Second attempt testing windows for Test 1 and Test 2: 03/09/26 - 03/13/26. Sign up in advance at the CBTF."
+            },
+            {
+                "name": "Review Quiz",
+                "link": "https://us.prairielearn.com/pl/",
+                "due": "03/09/26"
+            },
+            {
+                "name": "hw5-cardinality-functions-relations-CSE20W26",
+                "due": "03/12/26 at 5pm (late submission until 8am next morning)"
+            }
+        ]
+    },
+    {
+        "header": "Finals week",
+        "outcomes": "Final exam",
+        "CalendarInfo": "The final exam is in person and synchronous Friday 03/20/26 11:30A - 2:29P  in the Rec Gym. <a href=\"https://map.concept3d.com/?id=1005#!m/166062\" target=\"_blank\">https://map.concept3d.com/?id=1005#!m/166062</a>.",
+        "ExpandInCalendar": true,
+        "content": [
+            {
+                "name": "Final exam details",
+                "source": "<p>The final exam is in person and synchronous Friday 03/20/26 11:30A - 2:29P  in the Rec Gym. <a href=\"https://map.concept3d.com/?id=1005#!m/166062\" target=\"_blank\">https://map.concept3d.com/?id=1005#!m/166062</a>. <br><br><br><br>Assigned seats for the final exam will be posted on Canvas. Save time by checking your seat before the exam.<br><br>Bring your physical UC San Diego student ID to the exam. Bring at least one pen and/or pencil to write the exam.<br><br> Here are the instructions that will be on the front page of the exam packet:<ul><li>No calculators, textbooks, or personal notes are allowed during the exam.</li><li>All paper associated with your exam (exam booklet, extra paper, definitions booklet) must be handed to a proctor when you submit the exam. Your full name and PID must be clearly visible on the front page of the exam booklet and on any extra paper. The academic integrity pledge needs to  be completed in the designated portion of the exam booklet.</li><li>If you want extra paper during the exam, raise your hand and a proctor will give you some.</li><li>Answers must be written in the designated areas of the exam booklet. Your solution will be evaluated both for correctness and clarity. Use clear notation that is consistent with our class notes and definitions.Definitions of relevant sets and functions are in the definitions booklet. Read the instructions for each part carefully to determine what is required for full credit.</li><li>All electronic devices (phones, smartwatches, cameras, headphones/earbuds, tablets, portable chargers, etc.) must be turned off and placed in a closed bag and may not be accessed during the exam. Any device found on your person or within arm's reach after the start of the exam is a violation of class policy and may result in a 0 on the exam, regardless of whether the device was used. If the violation is judged to include cheating (e.g., the device was used to obtain answers), the instructors are required to report the incident to the Academic Integrity Office.</li><li>You may not speak to any other student in the exam room while the exam is in progress (including after you hand in your own exam). You may not share any information about the exam with anyone who has not taken it or with any service. If you must leave the room (e.g., restroom, emergency) during the exam, you must receive permission from a proctor and sign the exam‑exit log at the door (both when you leave and when you return). In this case, you will turn in all personal items (including the closed bag with electronics) to a proctor before exiting.</li><li>We will not be answering questions about the exam during the exam period. If any bugs are found in the exam after the exam period,  affected question(s) will be addressed during grading. </li><li>This exam is <b>160 minutes</b> long. Read all the problems first before you start working on any of them, so you can manage your time wisely.</li>"
+            },
+            {
+                "name": "Definitions that will be provided during the final exam",
+                "source": "definitions.pdf"
+            },
+            {
+                "name": "Learning outcomes for the course",
+                "source": "outcomes.pdf"
+            },
+            {
+                "name": "Picture of REC gym exam setup",
+                "source": "RECGymExamSetup.pdf"
+            },
+            {
+                "name": "Seat map of REC gym exam setup",
+                "source": "REC_GYM_Room_Diagram_revised_2016.pdf"
+            }
+        ],
+        "Due Dates": [
+                        {
+                "name": "finalpractice-CSE20W26",
+                "due": "Practice questions for the final exam"
+            },
+            {
+                "name": "Review session",
+                "due": "Wednesday  03/18/26 at 9:30am in CENTR  115"
+            },
+            {
+                "name": "Final exam",
+                "due": "Friday 03/20/26 at 11:30am in REC Gym"
+            }
+        ]
+    }
+]

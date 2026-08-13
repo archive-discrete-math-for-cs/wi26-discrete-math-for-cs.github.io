@@ -1,0 +1,37 @@
+%! app: Bioinformatics
+%! outcome: TODOoutcome
+
+Which proof strategies could be used to prove each of the following statements?
+
+{\it Hint: first translate the statements to English and identify the main logical structure.}
+
+
+$\forall b \in B~\exists s \in S~(~basecount(~(s,b)~)~ > 0~)$
+
+% Exhaustion then witness
+\vfill
+
+$\exists s \in S~\forall b \in B~(~basecount(~(s,b)~)~ > 0~)$
+
+% Witness then exhaustion
+\vfill
+
+$\exists s \in S \, (\textit{rnalen(s)} = \textit{basecount}(~(s, \A)~)$
+
+% Witness
+\vfill
+
+$\forall s \in S ~\exists b\in B ~(~basecount(~(s,b)~) > 0~)$
+
+% Structural induction!
+\vfill
+
+$\forall s \in S \, (\textit{rnalen(s)} \geq \textit{basecount}(~(s, \A)~))$
+
+% Structural induction!
+\vfill
+
+$\forall s \in S~(~rnalen(s) > 0~)$
+
+% Structural induction!
+\vfill
