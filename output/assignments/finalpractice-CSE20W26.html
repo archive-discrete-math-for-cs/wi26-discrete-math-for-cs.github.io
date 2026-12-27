@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.10.2" />
+  <meta name="generator" content="pandoc 3.15" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="CSE20W26" />
   <title>finalpractice-CSE20W26</title>
@@ -12,7 +12,10 @@
     */
     html {
       color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
       background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
     }
     body {
       margin: 0 auto;
@@ -35,30 +38,11 @@
         font-size: 1.8em;
       }
     }
-    @media print {
-      html {
-        background-color: white;
-      }
-      body {
-        background-color: transparent;
-        color: black;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
-    }
     p {
       margin: 1em 0;
     }
-    a {
-      color: #1a1a1a;
-    }
-    a:visited {
-      color: #1a1a1a;
+    a, a:visited {
+      color: inherit;
     }
     img {
       max-width: 100%;
@@ -87,8 +71,11 @@
     blockquote {
       margin: 1em 0 1em 1.7em;
       padding-left: 1em;
-      border-left: 2px solid #e6e6e6;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
       color: #606060;
+      color: light-dark(#606060, #b6b6b6);
     }
     code {
       white-space: pre-wrap;
@@ -112,7 +99,7 @@
     }
     hr {
       border: none;
-      border-top: 1px solid #1a1a1a;
+      border-top: 1px solid currentColor;
       height: 1px;
       margin: 1em 0;
     }
@@ -129,11 +116,11 @@
     }
     tbody {
       margin-top: 0.5em;
-      border-top: 1px solid #1a1a1a;
-      border-bottom: 1px solid #1a1a1a;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
     }
     th {
-      border-top: 1px solid #1a1a1a;
+      border-top: 1px solid currentColor;
       padding: 0.25em 0.5em 0.25em 0.5em;
     }
     td {
@@ -155,7 +142,34 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -318,18 +332,21 @@ Science</em></span>)</p>
 <ol>
 <li><p>Draw a logic circuit that uses <span><strong>exactly
 three</strong></span> gates and is logically equivalent to <span
-class="math display">\[q \leftrightarrow (p \wedge r)\]</span> You may
-(only) use AND, OR, NOT, and XOR gates.</p></li>
+class="math display">\[
+q \leftrightarrow (p \wedge r)
+\]</span> You may (only) use AND, OR, NOT, and XOR gates.</p></li>
 <li><p>Write a compound proposition which is logically equivalent to
-<span class="math display">\[(p \oplus q) \leftrightarrow r\]</span> You
-may only use the logical operators negation (<span
+<span class="math display">\[
+(p \oplus q) \leftrightarrow r
+\]</span> You may only use the logical operators negation (<span
 class="math inline">\(\neg\)</span>), conjunction <span
 class="math inline">\((\wedge)\)</span>, and disjunction <span
 class="math inline">\((\vee)\)</span>.</p></li>
 <li><p>Find a compound proposition that is in DNF (disjunctive normal
-form) and is logically equivalent to <span class="math display">\[(p
-\vee q \vee \neg r) \wedge (p \vee \neg q \vee r ) \wedge (\neg p \vee q
-\vee r)\]</span></p></li>
+form) and is logically equivalent to <span class="math display">\[
+(p \vee q \vee \neg r) \wedge (p \vee \neg q \vee r ) \wedge (\neg p
+\vee q \vee r)
+\]</span></p></li>
 </ol>
 </dd>
 <dt>6. Translating Propositional Logic</dt>
@@ -352,13 +369,14 @@ GHz"</p></li>
 </ul>
 </div>
 <ol>
-<li><p>Are the statements <span class="math display">\[p \to (r \vee s
-\vee u) \qquad, \qquad
+<li><p>Are the statements <span class="math display">\[
+p \to (r \vee s \vee u) \qquad, \qquad
 q \to (s \vee u) \qquad, \qquad
 p \leftrightarrow q
-\qquad, \qquad \neg u\]</span> consistent? If so, translate to English a
-possible assignment of truth values to the input propositions that makes
-all four statements true simultaneously.</p></li>
+\qquad, \qquad \neg u
+\]</span> consistent? If so, translate to English a possible assignment
+of truth values to the input propositions that makes all four statements
+true simultaneously.</p></li>
 <li><p>Consider this statement in English:</p>
 <blockquote>
 <p>It’s not the case that both the display is 13.3-inch and the
@@ -376,10 +394,10 @@ equivalences.</p>
 <li><p><span class="math inline">\((\neg p \leftrightarrow \neg q)
 \wedge p\)</span></p></li>
 </ul></li>
-<li><p>Consider the compound proposition <span class="math display">\[(p
-\wedge q) \to (r \vee s \vee u)\]</span> Express the
-<span><strong>contrapositive</strong></span> of this conditional as a
-compound proposition.</p>
+<li><p>Consider the compound proposition <span class="math display">\[
+(p \wedge q) \to (r \vee s \vee u)
+\]</span> Express the <span><strong>contrapositive</strong></span> of
+this conditional as a compound proposition.</p>
 <p>Then, give an assignment of truth values to each of the input
 propositional variables for which the original compound proposition is
 True but its <span><strong>converse</strong></span> is False.</p></li>
@@ -393,9 +411,11 @@ True but its <span><strong>converse</strong></span> is False.</p></li>
 <li><p>Over the domain <span class="math inline">\(\{
 1,2,3,4,5\}\)</span> give an example of predicates <span
 class="math inline">\(P(x), Q(x)\)</span> which demonstrate that <span
-class="math display">\[(\forall x P(x)) \vee (\forall x Q(x))
+class="math display">\[
+(\forall x P(x)) \vee (\forall x Q(x))
 \qquad \text{is not logically equivalent to} \qquad
-\forall x  (~ P(x) \vee Q(x) ~)\]</span></p></li>
+\forall x  (~ P(x) \vee Q(x) ~)
+\]</span></p></li>
 <li><p>Over the domain <span class="math inline">\(\{0,1,2\}\)</span>,
 give an example of predicates <span class="math inline">\(P(x),
 Q(x)\)</span> for which all of these statements are true: <span
@@ -437,10 +457,12 @@ order and consecutively)</p>
 class="math inline">\(S \times \mathbb{Z}^+\)</span> is defined by, for
 <span class="math inline">\(s \in S\)</span> and <span
 class="math inline">\(n \in \mathbb{Z}^+\)</span>, <span
-class="math display">\[L( s, n) = \begin{cases}
+class="math display">\[
+L( s, n) = \begin{cases}
 T &amp;\qquad\text{if $rnalen(s) = n$}\\
 F &amp;\qquad\text{otherwise}\\
-\end{cases}\]</span></p>
+\end{cases}
+\]</span></p>
 <ol>
 <li><p>Give a witness for <span class="math inline">\(\exists s_1  \,
 \exists s_2 \,(L(s_1, 4) \land L(s_2,4) \land
@@ -559,14 +581,17 @@ basecount(s,\texttt{U}) + basecount(s,\texttt{G})~)\)</span> where <span
 class="math inline">\(S\)</span> RNA strands and the functions <span
 class="math inline">\(rnalen\)</span> and <span
 class="math inline">\(basecount\)</span> are define recursively as:
-<span class="math display">\[\begin{array}{llll}
+<span class="math display">\[
+\begin{array}{llll}
   &amp; &amp; \textit{rnalen} : S &amp; \to \mathbb{Z}^+ \\
   \textrm{Basis Step:} &amp; \textrm{If } b \in B\textrm{ then } &amp;
 \textit{rnalen}(b) &amp; = 1 \\
   \textrm{Recursive Step:} &amp; \textrm{If } s \in S\textrm{ and }b \in
 B\textrm{, then  } &amp; \textit{rnalen}(sb) &amp; = 1 +
 \textit{rnalen}(s)
-  \end{array}\]</span> <span class="math display">\[\begin{array}{llll}
+  \end{array}
+\]</span> <span class="math display">\[
+\begin{array}{llll}
   &amp; &amp; \textit{basecount} : S \times B &amp; \to \mathbb{N} \\
   \textrm{Basis Step:} &amp;  \textrm{If } b_1 \in B, b_2 \in B &amp;
 \textit{basecount}(b_1, b_2) &amp; =
@@ -582,27 +607,31 @@ B\textrm{, then  } &amp; \textit{rnalen}(sb) &amp; = 1 +
               \textit{basecount}(s, b_2) &amp; \\
               \qquad \textrm{when } b_1 \neq b_2 &amp;\\
           \end{cases}
-  \end{array}\]</span></p></li>
+  \end{array}
+\]</span></p></li>
 <li><p><span class="math inline">\(\forall l_1 \in L \, \forall l_2 \in
 L \, (\textit{sum}(\textit{concat}(l_1, l_2)) = \textit{sum}(l_1) +
 \textit{sum}(l_2))\)</span>, where the function <span
 class="math inline">\(\textit{concat}\)</span> is defined as: <span
-class="math display">\[\begin{array}{llll}
+class="math display">\[
+\begin{array}{llll}
 &amp; &amp; \textit{concat} : L \times L &amp; \to L \\
 \textrm{Basis Step:} &amp; \textrm{If } l \in L &amp;
 \textit{concat}([], l) &amp; = l \\
 \textrm{Recursive Step:} &amp; \textrm{If } l, l&#39; \in L\textrm{ and
 }n \in \mathbb{N}\textrm{, then  } &amp; \textit{concat}((n, l), l&#39;)
 &amp; = (n, \textit{concat}(l, l&#39;))
-\end{array}\]</span> and the function <span
-class="math inline">\(\textit{sum} : L \to \mathbb{N}\)</span> that sums
-all the elements of a list and is defined by: <span
-class="math display">\[\begin{array}{llll}
+\end{array}
+\]</span> and the function <span class="math inline">\(\textit{sum} : L
+\to \mathbb{N}\)</span> that sums all the elements of a list and is
+defined by: <span class="math display">\[
+\begin{array}{llll}
 &amp; &amp; \textit{sum} : L &amp; \to \mathbb{N} \\
 \textrm{Basis Step:} &amp; &amp; \textit{sum}([]) &amp; = 0 \\
 \textrm{Recursive Step:} &amp; \textrm{If } l \in L, n \in \mathbb{N}
 &amp; \textit{sum}((n, l)) &amp; = n + \textit{sum}(l)
-\end{array}\]</span></p></li>
+\end{array}
+\]</span></p></li>
 </ol>
 </dd>
 <dt>13. Induction and Recursion</dt>
@@ -637,8 +666,10 @@ the domain maps to exactly one element of the codomain (that is, it is
 not a well-defined function).</p></li>
 <li><p>The “function" <span class="math inline">\(f: \mathcal{P}(
 \mathbb{Z}^+) \to \mathbb{Z}\)</span> given by <span
-class="math display">\[f(A) = \text{the maximum element in
-A}\]</span> is not well-defined.</p></li>
+class="math display">\[
+f(A) = \text{the maximum element in
+A}
+\]</span> is not well-defined.</p></li>
 <li><p>There is a one-to-one function with domain <span
 class="math inline">\(\{a,b,c\}\)</span> and codomain <span
 class="math inline">\(\mathbb{R}\)</span>.</p></li>

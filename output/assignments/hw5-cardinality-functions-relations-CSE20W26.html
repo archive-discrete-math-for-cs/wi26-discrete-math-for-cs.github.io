@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.10.2" />
+  <meta name="generator" content="pandoc 3.15" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="CSE20W26" />
   <title>hw5-cardinality-functions-relations</title>
@@ -12,7 +12,10 @@
     */
     html {
       color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
       background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
     }
     body {
       margin: 0 auto;
@@ -35,30 +38,11 @@
         font-size: 1.8em;
       }
     }
-    @media print {
-      html {
-        background-color: white;
-      }
-      body {
-        background-color: transparent;
-        color: black;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
-    }
     p {
       margin: 1em 0;
     }
-    a {
-      color: #1a1a1a;
-    }
-    a:visited {
-      color: #1a1a1a;
+    a, a:visited {
+      color: inherit;
     }
     img {
       max-width: 100%;
@@ -87,8 +71,11 @@
     blockquote {
       margin: 1em 0 1em 1.7em;
       padding-left: 1em;
-      border-left: 2px solid #e6e6e6;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
       color: #606060;
+      color: light-dark(#606060, #b6b6b6);
     }
     code {
       white-space: pre-wrap;
@@ -112,7 +99,7 @@
     }
     hr {
       border: none;
-      border-top: 1px solid #1a1a1a;
+      border-top: 1px solid currentColor;
       height: 1px;
       margin: 1em 0;
     }
@@ -129,11 +116,11 @@
     }
     tbody {
       margin-top: 0.5em;
-      border-top: 1px solid #1a1a1a;
-      border-bottom: 1px solid #1a1a1a;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
     }
     th {
-      border-top: 1px solid #1a1a1a;
+      border-top: 1px solid currentColor;
       padding: 0.25em 0.5em 0.25em 0.5em;
     }
     td {
@@ -155,7 +142,34 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -384,21 +398,25 @@ possibly be false, so it must be true.</p></li>
 <li><p>Binary relations. In the review quiz, we considered the binary
 relation on <span class="math inline">\(\mathbb{Z}^+\)</span> defined by
 <span class="math display">\[\{(a,b) \mid \exists c \in \mathbb{Z}(b =
-ac)\}\]</span> Let’s call that relation <span
+ac)\}
+\]</span> Let’s call that relation <span
 class="math inline">\(R_1\)</span>. Consider the following other binary
 relations on <span class="math inline">\(\mathbb{Z}^{+}\)</span>: <span
-class="math display">\[R_2 = \{ (a,b) \in \mathbb{Z}^+ \times
-\mathbb{Z}^+ \mid gcd (~ (a,b) ~) = 1\}\]</span> <span
-class="math display">\[R_3 = \{ (a,b) \in \mathbb{Z}^+ \times
-\mathbb{Z}^+ \mid a+b \leq 2026\}\]</span></p>
+class="math display">\[
+R_2 = \{ (a,b) \in \mathbb{Z}^+ \times \mathbb{Z}^+ \mid gcd (~ (a,b) ~)
+= 1\}
+\]</span> <span class="math display">\[
+R_3 = \{ (a,b) \in \mathbb{Z}^+ \times \mathbb{Z}^+ \mid a+b \leq 2026\}
+\]</span></p>
 <hr />
 <p><span><em>Sample response that can be used as reference for the
 detail expected in your answer:</em></span> To prove that <span
 class="math inline">\(R_1\)</span> is not symmetric we need to find a
-counterexample to <span class="math display">\[\forall x \in
-\mathbb{Z}^+ \forall y \in \mathbb{Z}^+ \left(~(x,y) \in R_1 \to (y,x)
-\in R_1 ~\right)\]</span> Consider <span class="math inline">\(x =
-2\)</span> and <span class="math inline">\(y=4\)</span>. Then <span
+counterexample to <span class="math display">\[
+\forall x \in \mathbb{Z}^+ \forall y \in \mathbb{Z}^+ \left(~(x,y) \in
+R_1 \to (y,x) \in R_1 ~\right)
+\]</span> Consider <span class="math inline">\(x = 2\)</span> and <span
+class="math inline">\(y=4\)</span>. Then <span
 class="math inline">\((x,y) \in R_1\)</span> because <span
 class="math inline">\(\exists c \in \mathbb{Z} ( y = xc )\)</span> is
 witnessed by the integer <span class="math inline">\(c = 2\)</span>,
@@ -620,19 +638,22 @@ definitions.</p></li>
 </ol></li>
 <li><p>Partial orders. Recall the recursive definition of the set of
 linked lists of natural numbers (from class) <span
-class="math display">\[\begin{array}{ll}
+class="math display">\[
+\begin{array}{ll}
         \textrm{Basis Step: } &amp; [] \in L \\
         \textrm{Recursive Step: } &amp; \textrm{If } l \in L\textrm{ and
 }n \in \mathbb{N} \textrm{, then } (n, l) \in L
-    \end{array}\]</span> and the definition of the function which gives
-the length of a linked list of natural numbers <span
-class="math inline">\(length: L \to \mathbb{N}\)</span> <span
-class="math display">\[\begin{array}{llll}
+    \end{array}
+\]</span> and the definition of the function which gives the length of a
+linked list of natural numbers <span class="math inline">\(length: L \to
+\mathbb{N}\)</span> <span class="math display">\[
+\begin{array}{llll}
             \textrm{Basis Step:} &amp;  &amp; length(~[]~) &amp;= 0 \\
             \textrm{Recursive Step:} &amp; \textrm{If } l \in L\textrm{
 and }n \in \mathbb{N}\textrm{, then  } &amp; length(~(n, l)~)  &amp;= 1+
 length(l)
-        \end{array}\]</span></p>
+        \end{array}
+\]</span></p>
 <p>For this question, we’ll restrict our attention to just linked lists
 with data in the set <span class="math inline">\(\{0,1\}\)</span> which
 have length <span class="math inline">\(0\)</span>, <span
@@ -663,10 +684,10 @@ class="math inline">\(5\)</span>-tuples. Consider the binary relation on
 the set of all <span class="math inline">\(5\)</span>-tuples where each
 component of the <span class="math inline">\(5\)</span>-tuple is an
 element of the collection <span
-class="math inline">\(\{-1,0,1\}\)</span>: <span
-class="math display">\[G = \{ (u,v) \in Rt_5 \times Rt_5 \mid \text{the
-number of $1$s in $u$ is the same as the number of $1$s in $v$}
-\}\]</span> This is an equivalence relation (you do not need to prove
+class="math inline">\(\{-1,0,1\}\)</span>: <span class="math display">\[
+G = \{ (u,v) \in Rt_5 \times Rt_5 \mid \text{the number of $1$s in $u$
+is the same as the number of $1$s in $v$} \}
+\]</span> This is an equivalence relation (you do not need to prove
 this).</p>
 <p>Recall that the <span><strong>equivalence class</strong></span> of an
 element <span class="math inline">\(x \in X\)</span> for an equivalence

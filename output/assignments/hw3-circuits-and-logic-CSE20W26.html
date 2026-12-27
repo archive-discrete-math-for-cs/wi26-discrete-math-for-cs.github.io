@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.10.2" />
+  <meta name="generator" content="pandoc 3.15" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="CSE20W26" />
   <title>hw3-circuits-and-logic</title>
@@ -12,7 +12,10 @@
     */
     html {
       color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
       background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
     }
     body {
       margin: 0 auto;
@@ -35,30 +38,11 @@
         font-size: 1.8em;
       }
     }
-    @media print {
-      html {
-        background-color: white;
-      }
-      body {
-        background-color: transparent;
-        color: black;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
-    }
     p {
       margin: 1em 0;
     }
-    a {
-      color: #1a1a1a;
-    }
-    a:visited {
-      color: #1a1a1a;
+    a, a:visited {
+      color: inherit;
     }
     img {
       max-width: 100%;
@@ -87,8 +71,11 @@
     blockquote {
       margin: 1em 0 1em 1.7em;
       padding-left: 1em;
-      border-left: 2px solid #e6e6e6;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
       color: #606060;
+      color: light-dark(#606060, #b6b6b6);
     }
     code {
       white-space: pre-wrap;
@@ -112,7 +99,7 @@
     }
     hr {
       border: none;
-      border-top: 1px solid #1a1a1a;
+      border-top: 1px solid currentColor;
       height: 1px;
       margin: 1em 0;
     }
@@ -129,11 +116,11 @@
     }
     tbody {
       margin-top: 0.5em;
-      border-top: 1px solid #1a1a1a;
-      border-bottom: 1px solid #1a1a1a;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
     }
     th {
-      border-top: 1px solid #1a1a1a;
+      border-top: 1px solid currentColor;
       padding: 0.25em 0.5em 0.25em 0.5em;
     }
     td {
@@ -155,7 +142,34 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -649,15 +663,16 @@ gates (draw the appropriate shapes and add labels for clarity) and wires
 to connect the inputs appropriately to give the output.</p></li>
 </ol></li>
 <li><p>Logical Equivalence. Imagine a friend suggests the following
-argument to you: “The compound proposition <span
-class="math display">\[(x \lor y) \land z\]</span> is logically
-equivalent to <span class="math display">\[x \lor (y \land z)\]</span>
-because I can transform one to the other using the following sequence of
-logical equivalences: <span class="math display">\[(x \lor y) \land z
-\equiv
+argument to you: “The compound proposition <span class="math display">\[
+(x \lor y) \land z
+\]</span> is logically equivalent to <span class="math display">\[
+x \lor (y \land z)
+\]</span> because I can transform one to the other using the following
+sequence of logical equivalences: <span class="math display">\[
+(x \lor y) \land z \equiv
            (x \lor (y \land y)) \land z \equiv
-           x \lor ( (y \lor y) \land z) \equiv x \lor (y \land
-z)\]</span> because <span class="math inline">\(y\)</span> is logically
+           x \lor ( (y \lor y) \land z) \equiv x \lor (y \land z)
+\]</span> because <span class="math inline">\(y\)</span> is logically
 equivalent to both <span class="math inline">\(y \land y\)</span> and to
 <span class="math inline">\(y \lor y\)</span>".</p>
 <ol>
@@ -675,11 +690,12 @@ reasoning.</p></li>
 out which step(s) were incorrect and why.</p></li>
 <li><p>Give <span><strong>three</strong></span> different compound
 propositions that are actually logically equivalent to (and not the same
-as) <span class="math display">\[(x \lor y) \land z\]</span> Justify
-each one of these logical equivalences either by applying a sequence of
-logical equivalences or using a truth table. Notice that you can use
-other logical operators (e.g. <span class="math inline">\(\lnot, \lor,
-\land, \oplus, \to,
+as) <span class="math display">\[
+(x \lor y) \land z
+\]</span> Justify each one of these logical equivalences either by
+applying a sequence of logical equivalences or using a truth table.
+Notice that you can use other logical operators (e.g. <span
+class="math inline">\(\lnot, \lor, \land, \oplus, \to,
         \leftrightarrow\)</span>) when constructing your compound
 propositions.</p>
 <p><span><em>Bonus; not for credit (do not hand in)</em></span>: How
@@ -717,13 +733,15 @@ statement is false.</p>
 <hr />
 <ol>
 <li><p>Use a counterexample to prove that the statement <span
-class="math display">\[\forall x ( ~L(x) \to E(x)~)\]</span> is false.
-Your proof needs to include references to the relevant
-definitions.</p></li>
+class="math display">\[
+\forall x ( ~L(x) \to E(x)~)
+\]</span> is false. Your proof needs to include references to the
+relevant definitions.</p></li>
 <li><p>Use a witness to prove that the statement <span
-class="math display">\[\exists x (~L(x) \land M(x) ~)\]</span> is true.
-Your proof needs to include references to the relevant
-definitions.</p></li>
+class="math display">\[
+\exists x (~L(x) \land M(x) ~)
+\]</span> is true. Your proof needs to include references to the
+relevant definitions.</p></li>
 <li><p>Translate each of the statements in the previous two parts to
 English.</p></li>
 </ol></li>
@@ -775,13 +793,14 @@ membership in <span class="math inline">\(\{ X \in W ~|~ 2 \in X
 <hr />
 <ol>
 <li><p>Give two (different) example elements in <span
-class="math display">\[W \times \mathcal{P}(W)\]</span> Justify your
-examples by explanations that include references to the relevant
-definitions.</p></li>
-<li><p>Give one example element in <span class="math display">\[\{ X \in
-W \mid (1 \in X) \land (X \cap \{3,4\} = \emptyset) \}\]</span> Justify
-your example by explanations that include references to the relevant
-definitions.</p></li>
+class="math display">\[
+W \times \mathcal{P}(W)
+\]</span> Justify your examples by explanations that include references
+to the relevant definitions.</p></li>
+<li><p>Give one example element in <span class="math display">\[
+\{ X \in W \mid (1 \in X) \land (X \cap \{3,4\} = \emptyset) \}
+\]</span> Justify your example by explanations that include references
+to the relevant definitions.</p></li>
 <li><p>Consider the following statement and attempted proof:</p>
 <p><span class="math display">\[\forall A \in W \, \forall B \in W
 ~\left(~((A \cap B) \subseteq A) \to (A \subseteq

@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.10.2" />
+  <meta name="generator" content="pandoc 3.15" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <title>Week1</title>
   <style>
@@ -11,7 +11,10 @@
     */
     html {
       color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
       background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
     }
     body {
       margin: 0 auto;
@@ -34,30 +37,11 @@
         font-size: 1.8em;
       }
     }
-    @media print {
-      html {
-        background-color: white;
-      }
-      body {
-        background-color: transparent;
-        color: black;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
-    }
     p {
       margin: 1em 0;
     }
-    a {
-      color: #1a1a1a;
-    }
-    a:visited {
-      color: #1a1a1a;
+    a, a:visited {
+      color: inherit;
     }
     img {
       max-width: 100%;
@@ -86,8 +70,11 @@
     blockquote {
       margin: 1em 0 1em 1.7em;
       padding-left: 1em;
-      border-left: 2px solid #e6e6e6;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
       color: #606060;
+      color: light-dark(#606060, #b6b6b6);
     }
     code {
       white-space: pre-wrap;
@@ -111,7 +98,7 @@
     }
     hr {
       border: none;
-      border-top: 1px solid #1a1a1a;
+      border-top: 1px solid currentColor;
       height: 1px;
       margin: 1em 0;
     }
@@ -128,11 +115,11 @@
     }
     tbody {
       margin-top: 0.5em;
-      border-top: 1px solid #1a1a1a;
-      border-bottom: 1px solid #1a1a1a;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
     }
     th {
-      border-top: 1px solid #1a1a1a;
+      border-top: 1px solid currentColor;
       padding: 0.25em 0.5em 0.25em 0.5em;
     }
     td {
@@ -154,7 +141,34 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -629,50 +643,60 @@ ordered nonempty finite sequences of bases.</p>
 roster method or set builder descriptions.</p>
 <p><span><strong>New! Recursive Definitions of Sets</strong></span>: The
 set <span class="math inline">\(S\)</span> (pick a name) is defined by:
-<span class="math display">\[\begin{array}{ll}
+<span class="math display">\[
+\begin{array}{ll}
 \textrm{Basis Step: } &amp; \textrm{Specify finitely many elements of }
 S\\
 \textrm{Recursive Step: } &amp; \textrm{Give rule(s) for creating a new
 element of } S \textrm{ from known values existing in } S, \\
 &amp; \textrm{and potentially other values}. \\
-\end{array}\]</span> The set <span class="math inline">\(S\)</span> then
-consists of all and only elements that are put in <span
+\end{array}
+\]</span> The set <span class="math inline">\(S\)</span> then consists
+of all and only elements that are put in <span
 class="math inline">\(S\)</span> by finitely many (a nonnegative integer
 number) of applications of the recursive step after the basis step.</p>
 <p><span><strong>Definition</strong></span> The set of nonnegative
 integers <span class="math inline">\(\mathbb{N}\)</span> is defined
-(recursively) by: <span class="math display">\[\begin{array}{ll}
+(recursively) by: <span class="math display">\[
+\begin{array}{ll}
 \textrm{Basis Step: } &amp; \phantom{0 \in \mathbb{N}} \\
 \textrm{Recursive Step: } &amp; \phantom{\textrm{If } n \in \mathbb{N}
 \textrm{, then } n+1 \in \mathbb{N}}
-\end{array}\]</span></p>
+\end{array}
+\]</span></p>
 <p>Examples:</p>
 <p><span><strong>Definition</strong></span> The set of all integers
 <span class="math inline">\(\mathbb{Z}\)</span> is defined (recursively)
-by: <span class="math display">\[\begin{array}{ll}
+by: <span class="math display">\[
+\begin{array}{ll}
 \textrm{Basis Step: } &amp; \phantom{0 \in \mathbb{Z}} \\
 \textrm{Recursive Step: } &amp; \phantom{\textrm{If } x \in \mathbb{Z}
 \textrm{, then } x+1 \in \mathbb{Z}
 \textrm{ and } x-1 \in \mathbb{Z}}
-\end{array}\]</span></p>
+\end{array}
+\]</span></p>
 <p>Examples:</p>
 <p><span><strong>Definition</strong></span> The set of RNA strands <span
 class="math inline">\(S\)</span> is defined (recursively) by: <span
-class="math display">\[\begin{array}{ll}
+class="math display">\[
+\begin{array}{ll}
 \textrm{Basis Step: } &amp; \texttt{A}\in S, \texttt{C}\in S,
 \texttt{U}\in S, \texttt{G}\in S \\
 \textrm{Recursive Step: } &amp; \textrm{If } s \in S\textrm{ and }b \in
 B \textrm{, then }sb \in S
-\end{array}\]</span> where <span class="math inline">\(sb\)</span> is
-string concatenation.</p>
+\end{array}
+\]</span> where <span class="math inline">\(sb\)</span> is string
+concatenation.</p>
 <p>Examples:</p>
 <p><span><strong>Definition</strong></span> The set of bitstrings
 (strings of 0s and 1s) is defined (recursively) by: <span
-class="math display">\[\begin{array}{ll}
+class="math display">\[
+\begin{array}{ll}
 \textrm{Basis Step: } &amp; \phantom{\lambda \in X} \\
 \textrm{Recursive Step: } &amp; \phantom{\textrm{If } s \in X \textrm{,
 then } s0 \in X \text{ and } s1 \in X}
-\end{array}\]</span></p>
+\end{array}
+\]</span></p>
 <p><span><em>Notation:</em></span> We call the set of bitstrings <span
 class="math inline">\(\{0,1\}^*\)</span> and we say this is the set of
 all strings over <span class="math inline">\(\{0,1\}\)</span>.</p>
@@ -944,43 +968,49 @@ class="math inline">\(P_3\)</span> has movie preferences most similar to
 user preferences.</p>
 <p>For example, consider the function <span class="math inline">\(d_0:
 \{-1,0,1\}^4 \times \{-1,0,1\}^4 \to \mathbb{R}\)</span> given by <span
-class="math display">\[d_0 (~(~ (x_1, x_2, x_3, x_4), (y_1, y_2, y_3,
-y_4) ~) ~) = \sqrt{ (x_1 - y_1)^2 + (x_2 - y_2)^2 + (x_3 -y_3)^2 + (x_4
--y_4)^2}\]</span></p>
+class="math display">\[
+d_0 (~(~ (x_1, x_2, x_3, x_4), (y_1, y_2, y_3, y_4) ~) ~) = \sqrt{ (x_1
+- y_1)^2 + (x_2 - y_2)^2 + (x_3 -y_3)^2 + (x_4 -y_4)^2}
+\]</span></p>
 <p>When the domain of a function is a <span><em>recursively defined
 set</em></span>, the rule assigning images to domain elements (outputs)
 can also be defined recursively.</p>
 <p>Recall: The set of RNA strands <span class="math inline">\(S\)</span>
-is defined (recursively) by: <span
-class="math display">\[\begin{array}{ll}
+is defined (recursively) by: <span class="math display">\[
+\begin{array}{ll}
 \textrm{Basis Step: } &amp; \texttt{A}\in S, \texttt{C}\in S,
 \texttt{U}\in S, \texttt{G}\in S \\
 \textrm{Recursive Step: } &amp; \textrm{If } s \in S\textrm{ and }b \in
 B \textrm{, then }sb \in S
-\end{array}\]</span> where <span class="math inline">\(sb\)</span> is
-string concatenation.</p>
+\end{array}
+\]</span> where <span class="math inline">\(sb\)</span> is string
+concatenation.</p>
 <p><span><strong>Definition</strong></span> (Of a function, recursively)
 A function <em>rnalen</em> that computes the length of RNA strands in
 <span class="math inline">\(S\)</span> is defined by: <span
-class="math display">\[\begin{array}{llll}
+class="math display">\[
+\begin{array}{llll}
 &amp; &amp; \textit{rnalen} : S &amp; \to \mathbb{Z}^+ \\
 \textrm{Basis Step:} &amp; \textrm{If } b \in B\textrm{ then } &amp;
 \textit{rnalen}(b) &amp; = 1 \\
 \textrm{Recursive Step:} &amp; \textrm{If } s \in S\textrm{ and }b \in
 B\textrm{, then  } &amp; \textit{rnalen}(sb) &amp; = 1 +
 \textit{rnalen}(s)
-\end{array}\]</span></p>
+\end{array}
+\]</span></p>
 <p>The domain of <em>rnalen</em> is<br />
 The codomain of <em>rnalen</em> is<br />
-Example function application: <span
-class="math display">\[rnalen(\texttt{A}\texttt{C}\texttt{U}) =
-\phantom{1+ rnalen(\texttt{A}\texttt{C}) = 1 + (1 + rnalen(\texttt{A}) )
-= 1 + ( 1 + 1) = 3}\]</span></p>
+Example function application: <span class="math display">\[
+rnalen(\texttt{A}\texttt{C}\texttt{U}) = \phantom{1+
+rnalen(\texttt{A}\texttt{C}) = 1 + (1 + rnalen(\texttt{A}) ) = 1 + ( 1 +
+1) = 3}
+\]</span></p>
 <p><span><em>Example</em></span>: A function <em>basecount</em> that
 computes the number of a given base <span
 class="math inline">\(b\)</span> appearing in a RNA strand <span
 class="math inline">\(s\)</span> is defined recursively:</p>
-<p><span class="math display">\[\begin{array}{llll}
+<p><span class="math display">\[
+\begin{array}{llll}
 &amp; &amp; \textit{basecount} : S \times B &amp; \to \mathbb{N} \\
 \textrm{Basis Step:} &amp;  \textrm{If } b_1 \in B, b_2 \in B &amp;
 \textit{basecount}(~(b_1, b_2)~) &amp; =
@@ -996,6 +1026,7 @@ B &amp;\textit{basecount}(~(s b_1, b_2)~) &amp; =
             \textit{basecount}(~(s, b_2)~) &amp; \textrm{when } b_1 \neq
 b_2 \\
         \end{cases}
-\end{array}\]</span></p>
+\end{array}
+\]</span></p>
 </body>
 </html>

@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.10.2" />
+  <meta name="generator" content="pandoc 3.15" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="CSE20W26" />
   <title>hw4-proofs-sets-recursion</title>
@@ -12,7 +12,10 @@
     */
     html {
       color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
       background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
     }
     body {
       margin: 0 auto;
@@ -35,30 +38,11 @@
         font-size: 1.8em;
       }
     }
-    @media print {
-      html {
-        background-color: white;
-      }
-      body {
-        background-color: transparent;
-        color: black;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
-    }
     p {
       margin: 1em 0;
     }
-    a {
-      color: #1a1a1a;
-    }
-    a:visited {
-      color: #1a1a1a;
+    a, a:visited {
+      color: inherit;
     }
     img {
       max-width: 100%;
@@ -87,8 +71,11 @@
     blockquote {
       margin: 1em 0 1em 1.7em;
       padding-left: 1em;
-      border-left: 2px solid #e6e6e6;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
       color: #606060;
+      color: light-dark(#606060, #b6b6b6);
     }
     code {
       white-space: pre-wrap;
@@ -112,7 +99,7 @@
     }
     hr {
       border: none;
-      border-top: 1px solid #1a1a1a;
+      border-top: 1px solid currentColor;
       height: 1px;
       margin: 1em 0;
     }
@@ -129,11 +116,11 @@
     }
     tbody {
       margin-top: 0.5em;
-      border-top: 1px solid #1a1a1a;
-      border-bottom: 1px solid #1a1a1a;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
     }
     th {
-      border-top: 1px solid #1a1a1a;
+      border-top: 1px solid currentColor;
       padding: 0.25em 0.5em 0.25em 0.5em;
     }
     td {
@@ -155,7 +142,34 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -483,15 +497,17 @@ class="math display">\[\forall x \in \mathbb{Z}^{\neq 0}~ (~F(~(x,x^2)~)
 <span class="math inline">\(B  =  \{ \texttt{A}, \texttt{C}, \texttt{U},
 \texttt{G}\}\)</span>. The set of RNA strands <span
 class="math inline">\(S\)</span> is defined (recursively) by: <span
-class="math display">\[\begin{array}{ll}
+class="math display">\[
+\begin{array}{ll}
 \textrm{Basis Step: } &amp; \texttt{A}\in S, \texttt{C}\in S,
 \texttt{U}\in S, \texttt{G}\in S \\
 \textrm{Recursive Step: } &amp; \textrm{If } s \in S\textrm{ and }b \in
 B \textrm{, then }sb \in S
-\end{array}\]</span> where <span class="math inline">\(sb\)</span> is
-string concatenation. The function <em>rnalen</em> that computes the
-length of RNA strands in <span class="math inline">\(S\)</span> is
-defined recursively by <span class="math inline">\(rnalen: S  \to
+\end{array}
+\]</span> where <span class="math inline">\(sb\)</span> is string
+concatenation. The function <em>rnalen</em> that computes the length of
+RNA strands in <span class="math inline">\(S\)</span> is defined
+recursively by <span class="math inline">\(rnalen: S  \to
 \mathbb{Z}^+\)</span></p>
 <blockquote>
 <p>Basis step: If <span class="math inline">\(b \in B\)</span> then
@@ -503,7 +519,8 @@ class="math inline">\(rnalen(sb)  = 1 + rnalen(s)\)</span></p>
 <p>The function <em>basecount</em> that computes the number of a given
 base <span class="math inline">\(b\)</span> appearing in a RNA strand
 <span class="math inline">\(s\)</span> is defined recursively:</p>
-<p><span class="math display">\[\begin{array}{llll}
+<p><span class="math display">\[
+\begin{array}{llll}
 &amp; &amp; \textit{basecount} : S \times B &amp; \to \mathbb{N} \\
 \textrm{Basis Step:} &amp;  \textrm{If } b_1 \in B, b_2 \in B &amp;
 \textit{basecount}(~(b_1, b_2)~) &amp; =
@@ -519,7 +536,8 @@ B &amp;\textit{basecount}(~(s b_1, b_2)~) &amp; =
             \textit{basecount}(~(s, b_2)~) &amp; \textrm{when } b_1 \neq
 b_2 \\
         \end{cases}
-\end{array}\]</span></p>
+\end{array}
+\]</span></p>
 <ol>
 <li><p>Translate the statement to English, state whether is it true or
 false, and then justify your answer (by proving the statement or its
@@ -566,31 +584,36 @@ player to win the game (no matter what the first player chooses to do at
 each turn).</p></li>
 <li><p>Linked Lists. Recall the recursive definition of the set of
 linked lists of natural numbers (from class) <span
-class="math display">\[\begin{array}{ll}
+class="math display">\[
+\begin{array}{ll}
         \textrm{Basis Step: } &amp; [] \in L \\
         \textrm{Recursive Step: } &amp; \textrm{If } l \in L\textrm{ and
 }n \in \mathbb{N} \textrm{, then } (n, l) \in L
-    \end{array}\]</span> and the definitions of the function which gives
-the length of a linked list of natural numbers <span
-class="math inline">\(length: L \to \mathbb{N}\)</span> <span
-class="math display">\[\begin{array}{llll}
+    \end{array}
+\]</span> and the definitions of the function which gives the length of
+a linked list of natural numbers <span class="math inline">\(length: L
+\to \mathbb{N}\)</span> <span class="math display">\[
+\begin{array}{llll}
             \textrm{Basis Step:} &amp;  &amp; length(~[]~) &amp;= 0 \\
             \textrm{Recursive Step:} &amp; \textrm{If } l \in L\textrm{
 and }n \in \mathbb{N}\textrm{, then  } &amp; length(~(n, l)~)  &amp;= 1+
 length(l)
-        \end{array}\]</span> the function <span
-class="math inline">\(append : L \times \mathbb{N} \to L\)</span> that
-adds an element at the end of a linked list <span
-class="math display">\[\begin{array}{llll}
+        \end{array}
+\]</span> the function <span class="math inline">\(append : L \times
+\mathbb{N} \to L\)</span> that adds an element at the end of a linked
+list <span class="math display">\[
+\begin{array}{llll}
         \textrm{Basis Step:} &amp; \textrm{If } m \in \mathbb{N}\textrm{
 then } &amp; append(~([], m)~) &amp; = (m, [])\\
         \textrm{Recursive Step:} &amp; \textrm{If } l \in L\textrm{ and
 }n \in \mathbb{N}\textrm{ and }m \in \mathbb{N}\textrm{, then  } &amp;
 append(~(~(n, l), m~)~)  &amp;= (n, append(~(l, m)~)~)
-        \end{array}\]</span> and the function <span
-class="math inline">\(prepend : L \times \mathbb{N} \to L\)</span> that
-adds an element at the front of a linked list <span
-class="math display">\[prepend(~(l, n)~) = (n, l)\]</span></p>
+        \end{array}
+\]</span> and the function <span class="math inline">\(prepend : L
+\times \mathbb{N} \to L\)</span> that adds an element at the front of a
+linked list <span class="math display">\[
+prepend(~(l, n)~) = (n, l)
+\]</span></p>
 <hr />
 <p><span><em>Sample response that can be used as reference for the
 detail expected in your answer:</em></span> To evaluate the result of
@@ -613,20 +636,24 @@ $length$, since input to $length$ is $[]$} \\
 <p>In this question, we’ll consider the combination of these functions
 with a new function, one that removes the element at the front of the
 list (if there is any). We define <span class="math inline">\(remove: L
-\to L\)</span> by <span class="math display">\[\begin{array}{ll}
+\to L\)</span> by <span class="math display">\[
+\begin{array}{ll}
             \textrm{Basis Step: } &amp; remove([]) = [] \\
             \textrm{Recursive Step: } &amp; \textrm{If } l \in L\textrm{
 and }n \in \mathbb{N} \textrm{, then } remove(~(n, l)~) = l
-        \end{array}\]</span></p>
+        \end{array}
+\]</span></p>
 <ol>
 <li><p>What is the result of <span
 class="math inline">\(remove(~append(~(prepend~(~(~(10,[]), 5~)~),
 20)~)~)\)</span>? For full credit, include all intermediate steps with
 brief justifications for each.</p></li>
-<li><p>Prove the statement <span class="math display">\[\forall l \in L
-\left(~ remove( prepend(~(l,0)~)) = l ~\right)\]</span></p></li>
-<li><p>Disprove the statement <span class="math display">\[\forall l \in
-L \left(~ remove( append(~(l,0)~)) = l ~\right)\]</span></p></li>
+<li><p>Prove the statement <span class="math display">\[
+\forall l \in L \left(~ remove( prepend(~(l,0)~)) = l ~\right)
+\]</span></p></li>
+<li><p>Disprove the statement <span class="math display">\[
+\forall l \in L \left(~ remove( append(~(l,0)~)) = l ~\right)
+\]</span></p></li>
 </ol></li>
 <li><p>Primes, divisors, and proof strategies. For each statement below,
 identify the <span><strong>main logical structure or
@@ -643,12 +670,12 @@ detail expected in your answer:</em></span></p>
 <p>Consider the statement: There is a greatest negative integer.</p>
 <p>The main logical structure for this statement is that it is an
 <span><strong>existential</strong></span> statement, as we can see by
-translating it to symbols: <span class="math display">\[\exists g \in
-\mathbb{Z}^{-} \forall x \in \mathbb{Z}^{-} ( g \geq x)\]</span> To
-prove an existential statement, the main proof strategy we could use is
-to find a witness. Proof by cases and proof by contradiction could also
-be used, because both can be used to prove any statement (no matter its
-logical structure).</p>
+translating it to symbols: <span class="math display">\[
+\exists g \in \mathbb{Z}^{-} \forall x \in \mathbb{Z}^{-} ( g \geq x)
+\]</span> To prove an existential statement, the main proof strategy we
+could use is to find a witness. Proof by cases and proof by
+contradiction could also be used, because both can be used to prove any
+statement (no matter its logical structure).</p>
 <p>To disprove an existential statement, we would need to prove its
 negation, which (using DeMorgan’s Laws) can be written as a universal
 statement. Therefore, to disprove this statement the strategies we could
@@ -659,8 +686,9 @@ exhaustion is not possible because the domain is not finite.</p>
 <p>The statement is true, as we can see from the witness <span
 class="math inline">\(g = -1\)</span>, since it is in the domain <span
 class="math inline">\(\mathbb{Z}^{-}\)</span> and when we evaluate <span
-class="math display">\[\forall x \in \mathbb{Z}^{-} ( -1 \geq
-x)\]</span> we can proceed by universal generalization and take an
+class="math display">\[
+\forall x \in \mathbb{Z}^{-} ( -1 \geq x)
+\]</span> we can proceed by universal generalization and take an
 arbitrary negative integer <span class="math inline">\(x\)</span>, which
 by definition means <span class="math inline">\(x &lt; 0\)</span>, and
 since <span class="math inline">\(x\)</span> is an integer, guarantees

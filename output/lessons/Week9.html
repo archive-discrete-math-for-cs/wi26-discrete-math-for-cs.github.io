@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.10.2" />
+  <meta name="generator" content="pandoc 3.15" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <title>Week9</title>
   <style>
@@ -11,7 +11,10 @@
     */
     html {
       color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
       background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
     }
     body {
       margin: 0 auto;
@@ -34,30 +37,11 @@
         font-size: 1.8em;
       }
     }
-    @media print {
-      html {
-        background-color: white;
-      }
-      body {
-        background-color: transparent;
-        color: black;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
-    }
     p {
       margin: 1em 0;
     }
-    a {
-      color: #1a1a1a;
-    }
-    a:visited {
-      color: #1a1a1a;
+    a, a:visited {
+      color: inherit;
     }
     img {
       max-width: 100%;
@@ -86,8 +70,11 @@
     blockquote {
       margin: 1em 0 1em 1.7em;
       padding-left: 1em;
-      border-left: 2px solid #e6e6e6;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
       color: #606060;
+      color: light-dark(#606060, #b6b6b6);
     }
     code {
       white-space: pre-wrap;
@@ -111,7 +98,7 @@
     }
     hr {
       border: none;
-      border-top: 1px solid #1a1a1a;
+      border-top: 1px solid currentColor;
       height: 1px;
       margin: 1em 0;
     }
@@ -128,11 +115,11 @@
     }
     tbody {
       margin-top: 0.5em;
-      border-top: 1px solid #1a1a1a;
-      border-bottom: 1px solid #1a1a1a;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
     }
     th {
-      border-top: 1px solid #1a1a1a;
+      border-top: 1px solid currentColor;
       padding: 0.25em 0.5em 0.25em 0.5em;
     }
     td {
@@ -154,7 +141,34 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -332,9 +346,10 @@ class="math inline">\((a,b) \in R\)</span>.</p>
 <p><span><em>Example</em></span>: For <span class="math inline">\(A =
 \mathcal{P}(\mathbb{R})\)</span>, we can define the relation <span
 class="math inline">\(EQ_{\mathbb{R}}\)</span> on <span
-class="math inline">\(A\)</span> as <span class="math display">\[\{
-(X_1, X_2 ) \in\mathcal{P}(\mathbb{R})  \times \mathcal{P}(\mathbb{R})
-~|~ |X_1| = |X_2| \}\]</span></p>
+class="math inline">\(A\)</span> as <span class="math display">\[
+\{ (X_1, X_2 ) \in\mathcal{P}(\mathbb{R})  \times
+\mathcal{P}(\mathbb{R}) ~|~ |X_1| = |X_2| \}
+\]</span></p>
 <p><span><em>Example</em></span>: Let <span
 class="math inline">\(R_{(\textbf{mod } n)}\)</span> be the set of all
 pairs of integers <span class="math inline">\((a, b)\)</span> such that
@@ -419,9 +434,10 @@ means it is reflexive, symmetric, and transitive.</p>
 <p><span><em>Example</em></span>: For <span class="math inline">\(A =
 \mathcal{P}(\mathbb{R})\)</span>, the relation <span
 class="math inline">\(EQ_{\mathbb{R}}\)</span> defined on <span
-class="math inline">\(A\)</span> as <span class="math display">\[\{
-(X_1, X_2 ) \in\mathcal{P}(\mathbb{R})  \times \mathcal{P}(\mathbb{R})
-~|~ |X_1| = |X_2| \}\]</span> is an equivalence relation.</p>
+class="math inline">\(A\)</span> as <span class="math display">\[
+\{ (X_1, X_2 ) \in\mathcal{P}(\mathbb{R})  \times
+\mathcal{P}(\mathbb{R}) ~|~ |X_1| = |X_2| \}
+\]</span> is an equivalence relation.</p>
 <p><span><em>Example</em></span>: For <span class="math inline">\(A =
 \mathbb{Z}\)</span>, for each positive integer <span
 class="math inline">\(n\)</span>, the relation <span
@@ -458,16 +474,19 @@ Equivalence relations applications</h1>
 <p>A <span><strong>partition</strong></span> of a set <span
 class="math inline">\(A\)</span> is a set of non-empty, disjoint subsets
 <span class="math inline">\(A_1, A_2, \cdots, A_n\)</span> such that
-<span class="math display">\[A = \bigcup_{i=1}^{n} A_i = \{ x \mid
-\exists i (x \in A_i) \}\]</span></p>
+<span class="math display">\[
+A = \bigcup_{i=1}^{n} A_i = \{ x \mid \exists i (x \in A_i) \}
+\]</span></p>
 <p>An <span><strong>equivalence class</strong></span> of an element
 <span class="math inline">\(a \in A\)</span> with respect to an
 equivalence relation <span class="math inline">\(R\)</span> on the set
 <span class="math inline">\(A\)</span> is the set <span
-class="math display">\[\{s \in A \mid (a, s) \in R \}\]</span> We write
-<span class="math inline">\([a]_R\)</span> for this set, which is the
-equivalence class of <span class="math inline">\(a\)</span> with respect
-to <span class="math inline">\(R\)</span>.</p>
+class="math display">\[
+\{s \in A \mid (a, s) \in R \}
+\]</span> We write <span class="math inline">\([a]_R\)</span> for this
+set, which is the equivalence class of <span
+class="math inline">\(a\)</span> with respect to <span
+class="math inline">\(R\)</span>.</p>
 <p><span><em>Recall</em></span>: We say <span
 class="math inline">\(a\)</span> is <span><strong>congruent
 to</strong></span> <span class="math inline">\(b\)</span>
@@ -506,10 +525,11 @@ b (\textbf{mod } n)\)</span>.</p>
 \mid x \equiv -1 ((\textbf{mod } 4)) \}
     = \{ x \in \mathbb{Z} \mid x \textbf{ mod } 4 = -1 \textbf{ mod } 4
 = 3 \} = \{ 4c+3 \mid c \in \mathbb{Z}\} }
-\end{align*}\]</span> <span class="math display">\[\mathbb{Z}
-=  [0]_{R_{(\textbf{mod } 4)}}~ \cup ~[1]_{R_{(\textbf{mod } 4)}}
-~\cup~[2]_{R_{(\textbf{mod } 4)}}~\cup~
-[3]_{R_{(\textbf{mod } 4)}}\]</span></p>
+\end{align*}\]</span> <span class="math display">\[
+\mathbb{Z} =  [0]_{R_{(\textbf{mod } 4)}}~ \cup ~[1]_{R_{(\textbf{mod }
+4)}} ~\cup~[2]_{R_{(\textbf{mod } 4)}}~\cup~
+[3]_{R_{(\textbf{mod } 4)}}
+\]</span></p>
 <p>Integers are useful because they can be used to encode other objects
 and have multiple representations. However, infinite sets are sometimes
 expensive to work with computationally. Reducing our attention to a
@@ -526,10 +546,11 @@ partition of <span class="math inline">\(A\)</span>.</p>
 <p>Also, given a partition <span class="math inline">\(P\)</span> of
 <span class="math inline">\(A\)</span>, the relation <span
 class="math inline">\(R_P\)</span> on <span
-class="math inline">\(A\)</span> given by <span
-class="math display">\[R_P = \{ (x,y) \in A \times A ~|~ \text{$x$ and
-$y$ are in the same part of the partition $P$}\}\]</span> is an
-equivalence relation on <span class="math inline">\(A\)</span>.</p>
+class="math inline">\(A\)</span> given by <span class="math display">\[
+R_P = \{ (x,y) \in A \times A ~|~ \text{$x$ and $y$ are in the same part
+of the partition $P$}\}
+\]</span> is an equivalence relation on <span
+class="math inline">\(A\)</span>.</p>
 <p><span><strong>Claim</strong></span>: For each <span
 class="math inline">\(a \in U\)</span>, <span
 class="math inline">\([a]_{E}  \neq  \emptyset\)</span>.</p>
@@ -603,8 +624,9 @@ class="math inline">\(a, b \in \mathbb{Z}\)</span> and positive integer
 class="math inline">\((a,b) \in R_{(\textbf{mod } n)}\)</span> if and
 only if <span class="math inline">\(n | a-b\)</span>.</p>
 <p><span><strong>Proof</strong></span>:</p>
-<p>Compute the last digit of <span
-class="math display">\[(42)^{2026}\]</span></p>
+<p>Compute the last digit of <span class="math display">\[
+(42)^{2026}
+\]</span></p>
 <p><span><em>Extra</em></span> Describe the pattern that helps you
 perform this computation and prove it using mathematical induction
 and/or modular arithmetic.</p>

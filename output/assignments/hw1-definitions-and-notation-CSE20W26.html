@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.10.2" />
+  <meta name="generator" content="pandoc 3.15" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="CSE20W26" />
   <title>hw1-definitions-and-notation</title>
@@ -12,7 +12,10 @@
     */
     html {
       color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
       background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
     }
     body {
       margin: 0 auto;
@@ -35,30 +38,11 @@
         font-size: 1.8em;
       }
     }
-    @media print {
-      html {
-        background-color: white;
-      }
-      body {
-        background-color: transparent;
-        color: black;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
-    }
     p {
       margin: 1em 0;
     }
-    a {
-      color: #1a1a1a;
-    }
-    a:visited {
-      color: #1a1a1a;
+    a, a:visited {
+      color: inherit;
     }
     img {
       max-width: 100%;
@@ -87,8 +71,11 @@
     blockquote {
       margin: 1em 0 1em 1.7em;
       padding-left: 1em;
-      border-left: 2px solid #e6e6e6;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
       color: #606060;
+      color: light-dark(#606060, #b6b6b6);
     }
     code {
       white-space: pre-wrap;
@@ -112,7 +99,7 @@
     }
     hr {
       border: none;
-      border-top: 1px solid #1a1a1a;
+      border-top: 1px solid currentColor;
       height: 1px;
       margin: 1em 0;
     }
@@ -129,11 +116,11 @@
     }
     tbody {
       margin-top: 0.5em;
-      border-top: 1px solid #1a1a1a;
-      border-bottom: 1px solid #1a1a1a;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
     }
     th {
-      border-top: 1px solid #1a1a1a;
+      border-top: 1px solid currentColor;
       padding: 0.25em 0.5em 0.25em 0.5em;
     }
     td {
@@ -155,7 +142,34 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -323,14 +337,14 @@ detail expected in your answer:</em></span></p>
 <p>The set <span class="math inline">\(\{ \texttt{A}\} \circ \{
 \texttt{A}\texttt{U}, \texttt{A}\texttt{C},
 \texttt{A}\texttt{G}\}\)</span> can be written using the roster method
-as <span class="math display">\[\{ \texttt{A}\texttt{A}\texttt{U},
-\texttt{A}\texttt{A}\texttt{C},
-\texttt{A}\texttt{A}\texttt{G}\}\]</span> because set-wise concatenation
-gives a set whose elements are all possible results of concatenating an
-element of the left set with an element of the right set. Since the left
-set in this example only has one element, namely <span
-class="math inline">\(\texttt{A}\)</span>, each of the elements of the
-set we described starts with <span
+as <span class="math display">\[
+\{ \texttt{A}\texttt{A}\texttt{U}, \texttt{A}\texttt{A}\texttt{C},
+\texttt{A}\texttt{A}\texttt{G}\}
+\]</span> because set-wise concatenation gives a set whose elements are
+all possible results of concatenating an element of the left set with an
+element of the right set. Since the left set in this example only has
+one element, namely <span class="math inline">\(\texttt{A}\)</span>,
+each of the elements of the set we described starts with <span
 class="math inline">\(\texttt{A}\)</span>. There are three elements of
 this set, one for each of the distinct elements of the right set.</p>
 <hr />
@@ -338,25 +352,28 @@ this set, one for each of the distinct elements of the right set.</p>
 <li><p><span class="math display">\[\{ n \in \mathbb{Z}^+ \mid n \leq 3
 \} \times \{ m \in \mathbb{N} \mid m \leq 3\}\]</span></p></li>
 <li><p>The set <span class="math inline">\(X\)</span> defined
-recursively as <span class="math display">\[\begin{array}{ll}
+recursively as <span class="math display">\[
+\begin{array}{ll}
     \textrm{Basis Step: } &amp; 1 \in X, 3 \in X, 5 \in X \\
     \textrm{Recursive Step: } &amp; \textrm{If the integer } n \in X
 \textrm{, then the result of multiplying } n \textrm{ by } -1 \textrm{
 is in }X
-    \end{array}\]</span></p></li>
+    \end{array}
+\]</span></p></li>
 <li><p><span class="math display">\[\{ x \in S \mid rnalen(x) = 2 \}
 \circ \{x \in S \mid rnalen(x) = 0 \}\]</span> where <span
 class="math inline">\(S\)</span> is the set of RNA strands and <span
 class="math inline">\(rnalen\)</span> is the recursively defined
-function that we discussed in class, <span
-class="math display">\[\begin{array}{llll}
+function that we discussed in class, <span class="math display">\[
+\begin{array}{llll}
 &amp; &amp; \textit{rnalen} : S &amp; \to \mathbb{Z}^+ \\
 \textrm{Basis Step:} &amp; \textrm{If } b \in B\textrm{ then } &amp;
 \textit{rnalen}(b) &amp; = 1 \\
 \textrm{Recursive Step:} &amp; \textrm{If } s \in S\textrm{ and }b \in
 B\textrm{, then  } &amp; \textit{rnalen}(sb) &amp; = 1 +
 \textit{rnalen}(s)
-\end{array}\]</span></p></li>
+\end{array}
+\]</span></p></li>
 <li><p><span class="math display">\[\{ (r,g,b) \in C \mid r+g+b = 2
 \textrm{ and } g=1\}\]</span> where <span class="math inline">\(C = \{
 (r,g,b) \mid 0 \leq r \leq 255, 0 \leq g \leq 255, 0 \leq b \leq 255, r
@@ -364,11 +381,12 @@ B\textrm{, then  } &amp; \textit{rnalen}(sb) &amp; = 1 +
 </ol></li>
 <li><p>Recall the function which takes an ordered pair of ratings <span
 class="math inline">\(4\)</span>-tuples and returns a measure of the
-difference between them <span class="math display">\[d_0: \{-1,0,1\}^4
-\times \{-1,0,1\}^4 \to \mathbb{R}\]</span> given by <span
-class="math display">\[d_0 (~(~ (x_1, x_2, x_3, x_4), (y_1, y_2, y_3,
-y_4) ~) ~) = \sqrt{ (x_1 - y_1)^2 + (x_2 - y_2)^2 + (x_3 -y_3)^2 + (x_4
--y_4)^2}\]</span></p>
+difference between them <span class="math display">\[
+d_0: \{-1,0,1\}^4 \times \{-1,0,1\}^4 \to \mathbb{R}
+\]</span> given by <span class="math display">\[
+d_0 (~(~ (x_1, x_2, x_3, x_4), (y_1, y_2, y_3, y_4) ~) ~) = \sqrt{ (x_1
+- y_1)^2 + (x_2 - y_2)^2 + (x_3 -y_3)^2 + (x_4 -y_4)^2}
+\]</span></p>
 <p>Define a <span><strong>new</strong></span> function which we’ll call
 <span class="math inline">\(d_{new}\)</span> with the same domain <span
 class="math inline">\(\{-1,0,1\}^4 \times \{-1,0,1\}^4\)</span> and
@@ -376,9 +394,10 @@ codomain <span class="math inline">\(\mathbb{R}\)</span> but where there
 is some example pair of ratings <span
 class="math inline">\(4\)</span>-tuples <span class="math display">\[(~
 (x_1, x_2, x_3, x_4), (y_1, y_2, y_3, y_4)~)\]</span> where <span
-class="math display">\[d_0 (~(~ (x_1, x_2, x_3, x_4), (y_1, y_2, y_3,
-y_4) ~) ~) \neq d_{new} (~(~ (x_1, x_2, x_3, x_4), (y_1, y_2, y_3, y_4)
-~) ~)\]</span></p>
+class="math display">\[
+d_0 (~(~ (x_1, x_2, x_3, x_4), (y_1, y_2, y_3, y_4) ~) ~) \neq d_{new}
+(~(~ (x_1, x_2, x_3, x_4), (y_1, y_2, y_3, y_4) ~) ~)
+\]</span></p>
 <p>Your answer should include <span><strong>both</strong></span> a
 precise and clear definition for the rule defining <span
 class="math inline">\(d_{new}\)</span> which unambiguously specifies
@@ -392,7 +411,8 @@ the desired conclusion.</p></li>
 <li><p>A function <em>basecount</em> that computes the number of a given
 base <span class="math inline">\(b\)</span> appearing in a RNA strand
 <span class="math inline">\(s\)</span> is defined recursively:</p>
-<p><span class="math display">\[\begin{array}{llll}
+<p><span class="math display">\[
+\begin{array}{llll}
 &amp; \textit{basecount} : S \times B &amp; \to \mathbb{N} &amp;\\
 \textrm{Basis Step:} &amp;  \\
 \textrm{If } b_1 \in B, b_2 \in B &amp; \textit{basecount}(~(b_1, b_2)~)
@@ -410,11 +430,12 @@ b_1, b_2)~) &amp; =
             \textit{basecount}(~(s, b_2)~) &amp; \textrm{when } b_1 \neq
 b_2 \\
         \end{cases} &amp;
-\end{array}\]</span> Consider the function application <span
-class="math display">\[basecount(
-~(\texttt{A}\texttt{C}\texttt{A}\texttt{U}, \texttt{A})~)\]</span> What
-is the input? What is the output? Give an example of a different choice
-of input that gives the same output.</p>
+\end{array}
+\]</span> Consider the function application <span
+class="math display">\[
+basecount( ~(\texttt{A}\texttt{C}\texttt{A}\texttt{U}, \texttt{A})~)
+\]</span> What is the input? What is the output? Give an example of a
+different choice of input that gives the same output.</p>
 <p>Your answer should include clearly labeled answers to each of the
 three parts of the question, along with a justification for the values
 of the applications that makes specific reference to the parts of the

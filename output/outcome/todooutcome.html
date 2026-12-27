@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.10.2" />
+  <meta name="generator" content="pandoc 3.15" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <title>todooutcome</title>
   <style>
@@ -11,7 +11,10 @@
     */
     html {
       color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
       background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
     }
     body {
       margin: 0 auto;
@@ -34,30 +37,11 @@
         font-size: 1.8em;
       }
     }
-    @media print {
-      html {
-        background-color: white;
-      }
-      body {
-        background-color: transparent;
-        color: black;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
-    }
     p {
       margin: 1em 0;
     }
-    a {
-      color: #1a1a1a;
-    }
-    a:visited {
-      color: #1a1a1a;
+    a, a:visited {
+      color: inherit;
     }
     img {
       max-width: 100%;
@@ -86,8 +70,11 @@
     blockquote {
       margin: 1em 0 1em 1.7em;
       padding-left: 1em;
-      border-left: 2px solid #e6e6e6;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
       color: #606060;
+      color: light-dark(#606060, #b6b6b6);
     }
     code {
       white-space: pre-wrap;
@@ -111,7 +98,7 @@
     }
     hr {
       border: none;
-      border-top: 1px solid #1a1a1a;
+      border-top: 1px solid currentColor;
       height: 1px;
       margin: 1em 0;
     }
@@ -128,11 +115,11 @@
     }
     tbody {
       margin-top: 0.5em;
-      border-top: 1px solid #1a1a1a;
-      border-bottom: 1px solid #1a1a1a;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
     }
     th {
-      border-top: 1px solid #1a1a1a;
+      border-top: 1px solid currentColor;
       padding: 0.25em 0.5em 0.25em 0.5em;
     }
     td {
@@ -154,7 +141,34 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -234,9 +248,10 @@ examples</h1>
 <p><span><em>Example</em></span>: For <span class="math inline">\(A =
 \mathcal{P}(\mathbb{R})\)</span>, we can define the relation <span
 class="math inline">\(EQ_{\mathbb{R}}\)</span> on <span
-class="math inline">\(A\)</span> as <span class="math display">\[\{
-(X_1, X_2 ) \in\mathcal{P}(\mathbb{R})  \times \mathcal{P}(\mathbb{R})
-~|~ |X_1| = |X_2| \}\]</span></p>
+class="math inline">\(A\)</span> as <span class="math display">\[
+\{ (X_1, X_2 ) \in\mathcal{P}(\mathbb{R})  \times
+\mathcal{P}(\mathbb{R}) ~|~ |X_1| = |X_2| \}
+\]</span></p>
 <p><span><em>Example</em></span>: Let <span
 class="math inline">\(R_{(\textbf{mod } n)}\)</span> be the set of all
 pairs of integers <span class="math inline">\((a, b)\)</span> such that
@@ -338,9 +353,10 @@ relation examples</h1>
 <p><span><em>Example</em></span>: For <span class="math inline">\(A =
 \mathcal{P}(\mathbb{R})\)</span>, the relation <span
 class="math inline">\(EQ_{\mathbb{R}}\)</span> defined on <span
-class="math inline">\(A\)</span> as <span class="math display">\[\{
-(X_1, X_2 ) \in\mathcal{P}(\mathbb{R})  \times \mathcal{P}(\mathbb{R})
-~|~ |X_1| = |X_2| \}\]</span> is an equivalence relation.</p>
+class="math inline">\(A\)</span> as <span class="math display">\[
+\{ (X_1, X_2 ) \in\mathcal{P}(\mathbb{R})  \times
+\mathcal{P}(\mathbb{R}) ~|~ |X_1| = |X_2| \}
+\]</span> is an equivalence relation.</p>
 <p><span><em>Example</em></span>: For <span class="math inline">\(A =
 \mathbb{Z}\)</span>, for each positive integer <span
 class="math inline">\(n\)</span>, the relation <span
@@ -376,18 +392,21 @@ definition</h1>
 <p>A <span><strong>partition</strong></span> of a set <span
 class="math inline">\(A\)</span> is a set of non-empty, disjoint subsets
 <span class="math inline">\(A_1, A_2, \cdots, A_n\)</span> such that
-<span class="math display">\[A = \bigcup_{i=1}^{n} A_i = \{ x \mid
-\exists i (x \in A_i) \}\]</span></p>
+<span class="math display">\[
+A = \bigcup_{i=1}^{n} A_i = \{ x \mid \exists i (x \in A_i) \}
+\]</span></p>
 <h1 class="unnumbered" id="equivalence-class-definition">Equivalence
 class definition</h1>
 <p>An <span><strong>equivalence class</strong></span> of an element
 <span class="math inline">\(a \in A\)</span> with respect to an
 equivalence relation <span class="math inline">\(R\)</span> on the set
 <span class="math inline">\(A\)</span> is the set <span
-class="math display">\[\{s \in A \mid (a, s) \in R \}\]</span> We write
-<span class="math inline">\([a]_R\)</span> for this set, which is the
-equivalence class of <span class="math inline">\(a\)</span> with respect
-to <span class="math inline">\(R\)</span>.</p>
+class="math display">\[
+\{s \in A \mid (a, s) \in R \}
+\]</span> We write <span class="math inline">\([a]_R\)</span> for this
+set, which is the equivalence class of <span
+class="math inline">\(a\)</span> with respect to <span
+class="math inline">\(R\)</span>.</p>
 <h1 class="unnumbered" id="congruence-classes-mod-four">Congruence
 classes mod four</h1>
 <p><span><em>Recall</em></span>: We say <span
@@ -428,10 +447,11 @@ b (\textbf{mod } n)\)</span>.</p>
 \mid x \equiv -1 ((\textbf{mod } 4)) \}
     = \{ x \in \mathbb{Z} \mid x \textbf{ mod } 4 = -1 \textbf{ mod } 4
 = 3 \} = \{ 4c+3 \mid c \in \mathbb{Z}\} }
-\end{align*}\]</span> <span class="math display">\[\mathbb{Z}
-=  [0]_{R_{(\textbf{mod } 4)}}~ \cup ~[1]_{R_{(\textbf{mod } 4)}}
-~\cup~[2]_{R_{(\textbf{mod } 4)}}~\cup~
-[3]_{R_{(\textbf{mod } 4)}}\]</span></p>
+\end{align*}\]</span> <span class="math display">\[
+\mathbb{Z} =  [0]_{R_{(\textbf{mod } 4)}}~ \cup ~[1]_{R_{(\textbf{mod }
+4)}} ~\cup~[2]_{R_{(\textbf{mod } 4)}}~\cup~
+[3]_{R_{(\textbf{mod } 4)}}
+\]</span></p>
 <h1 class="unnumbered" id="modular-arithmetic-motivation">Modular
 arithmetic motivation</h1>
 <p>Integers are useful because they can be used to encode other objects
@@ -523,8 +543,9 @@ only if <span class="math inline">\(n | a-b\)</span>.</p>
 <p><span><strong>Proof</strong></span>:</p>
 <h1 class="unnumbered" id="modular-arithmetic-final-review">Modular
 arithmetic final review</h1>
-<p>Compute the last digit of <span
-class="math display">\[(42)^{2026}\]</span></p>
+<p>Compute the last digit of <span class="math display">\[
+(42)^{2026}
+\]</span></p>
 <p><span><em>Extra</em></span> Describe the pattern that helps you
 perform this computation and prove it using mathematical induction
 and/or modular arithmetic.</p>
@@ -549,10 +570,12 @@ definition agrees with the usual notion of “size” for finite sets.</p>
 <h1 class="unnumbered" id="cantor-schroder-bernstein-theorem">Cantor
 schroder bernstein theorem</h1>
 <p><span><strong>Cantor-Schroder-Bernstein Theorem</strong></span>: For
-all nonempty sets, <span class="math display">\[|A| = |B| \qquad\text{if
-and only if} \qquad (|A| \leq |B| ~\text{and}~ |B| \leq |A|)
+all nonempty sets, <span class="math display">\[
+|A| = |B| \qquad\text{if and only if} \qquad (|A| \leq |B| ~\text{and}~
+|B| \leq |A|)
 \qquad\text{if and only if} \qquad (|A| \geq |B| ~\text{and}~ |B| \geq
-|A|)\]</span></p>
+|A|)
+\]</span></p>
 <p>To prove <span class="math inline">\(|A| = |B|\)</span>, we can do
 any <span><strong>one</strong></span> of the following</p>
 <ul>
@@ -774,9 +797,10 @@ denoted by <span class="math inline">\(A_1 \times A_2 \times \cdots
 class="math inline">\((a_1, a_2,...,a_n)\)</span>, where <span
 class="math inline">\(a_i\)</span> belongs to <span
 class="math inline">\(A_i\)</span> for <span class="math inline">\(i =
-1, 2,\ldots,n\)</span>. That is, <span class="math display">\[A_1 \times
-A_2 \times \cdots \times A_n = \{(a_1, a_2,\ldots,a_n) \mid a_i \in A_i
-\textrm{ for } i = 1, 2,\ldots,n\}\]</span></p>
+1, 2,\ldots,n\)</span>. That is, <span class="math display">\[
+A_1 \times A_2 \times \cdots \times A_n = \{(a_1, a_2,\ldots,a_n) \mid
+a_i \in A_i \textrm{ for } i = 1, 2,\ldots,n\}
+\]</span></p>
 <h1 class="unnumbered" id="rna-mutation-insertion-deletion-example">Rna
 mutation insertion deletion example</h1>
 <p>Trace the pseudocode to find the output of <span
@@ -793,27 +817,32 @@ class="math inline">\(\textit{deletion}(~(\underline{\phantom{\texttt{G}\texttt{
 basecount definitions</h1>
 <p><span><em>Recall the definitions</em></span>: The set of RNA strands
 <span class="math inline">\(S\)</span> is defined (recursively) by:
-<span class="math display">\[\begin{array}{ll}
+<span class="math display">\[
+\begin{array}{ll}
 \textrm{Basis Step: } &amp; \texttt{A}\in S, \texttt{C}\in S,
 \texttt{U}\in S, \texttt{G}\in S \\
 \textrm{Recursive Step: } &amp; \textrm{If } s \in S\textrm{ and }b \in
 B \textrm{, then }sb \in S
-\end{array}\]</span> where <span class="math inline">\(sb\)</span> is
-string concatenation.</p>
+\end{array}
+\]</span> where <span class="math inline">\(sb\)</span> is string
+concatenation.</p>
 <p>The function <em>rnalen</em> that computes the length of RNA strands
 in <span class="math inline">\(S\)</span> is defined recursively by:
-<span class="math display">\[\begin{array}{llll}
+<span class="math display">\[
+\begin{array}{llll}
 &amp; &amp; \textit{rnalen} : S &amp; \to \mathbb{Z}^+ \\
 \textrm{Basis Step:} &amp; \textrm{If } b \in B\textrm{ then } &amp;
 \textit{rnalen}(b) &amp; = 1 \\
 \textrm{Recursive Step:} &amp; \textrm{If } s \in S\textrm{ and }b \in
 B\textrm{, then  } &amp; \textit{rnalen}(sb) &amp; = 1 +
 \textit{rnalen}(s)
-\end{array}\]</span></p>
+\end{array}
+\]</span></p>
 <p>The function <em>basecount</em> that computes the number of a given
 base <span class="math inline">\(b\)</span> appearing in a RNA strand
 <span class="math inline">\(s\)</span> is defined recursively by: <span
-class="math display">\[\begin{array}{llll}
+class="math display">\[
+\begin{array}{llll}
 &amp; &amp; \textit{basecount} : S \times B &amp; \to \mathbb{N} \\
 \textrm{Basis Step:} &amp;  \textrm{If } b_1 \in B, b_2 \in B &amp;
 \textit{basecount}(~(b_1, b_2)~) &amp; =
@@ -829,7 +858,8 @@ B &amp;\textit{basecount}(~(s b_1, b_2)~) &amp; =
             \textit{basecount}(~(s, b_2)~) &amp; \textrm{when } b_1 \neq
 b_2 \\
         \end{cases}
-\end{array}\]</span></p>
+\end{array}
+\]</span></p>
 <h1 class="unnumbered"
 id="alternating-quantifiers-order-rna-examples">Alternating quantifiers
 order rna examples</h1>
@@ -937,35 +967,36 @@ id="set-operations-union-intersection-powerset">Set operations union
 intersection powerset</h1>
 <p><span><strong>Cartesian product</strong></span>: When <span
 class="math inline">\(A\)</span> and <span
-class="math inline">\(B\)</span> are sets, <span
-class="math display">\[A \times  B = \{ (a,b) \mid a \in A  \wedge
-b  \in B \}\]</span></p>
+class="math inline">\(B\)</span> are sets, <span class="math display">\[
+A \times  B = \{ (a,b) \mid a \in A  \wedge b  \in B \}
+\]</span></p>
 <p>Example: <span class="math inline">\(\{43, 9\} \times  \{9,
 \mathbb{Z}\}  =\)</span></p>
 <p>Example: <span class="math inline">\(\mathbb{Z} \times
 \emptyset  =\)</span></p>
 <p><span><strong>Union</strong></span>: When <span
 class="math inline">\(A\)</span> and <span
-class="math inline">\(B\)</span> are sets, <span
-class="math display">\[A \cup  B = \{ x \mid x \in A  \vee x \in B
-\}\]</span></p>
+class="math inline">\(B\)</span> are sets, <span class="math display">\[
+A \cup  B = \{ x \mid x \in A  \vee x \in B \}
+\]</span></p>
 <p>Example: <span class="math inline">\(\{43, 9\} \cup \{9,
 \mathbb{Z}\}  =\)</span></p>
 <p>Example: <span class="math inline">\(\mathbb{Z} \cup
 \emptyset  =\)</span></p>
 <p><span><strong>Intersection</strong></span>: When <span
 class="math inline">\(A\)</span> and <span
-class="math inline">\(B\)</span> are sets, <span
-class="math display">\[A \cap  B = \{ x \mid x \in A  \wedge x \in B
-\}\]</span> Example: <span class="math inline">\(\{43, 9\} \cap
+class="math inline">\(B\)</span> are sets, <span class="math display">\[
+A \cap  B = \{ x \mid x \in A  \wedge x \in B \}
+\]</span> Example: <span class="math inline">\(\{43, 9\} \cap
 \{9,\mathbb{Z}\}  =\)</span></p>
 <p>Example: <span class="math inline">\(\mathbb{Z} \cap
 \emptyset  =\)</span></p>
 <p><span><strong>Set difference</strong></span>: When <span
 class="math inline">\(A\)</span> and <span
 class="math inline">\(B\)</span> are sets,</p>
-<p><span class="math display">\[A -  B = \{ x \mid x \in A  \wedge x
-\notin B \}\]</span></p>
+<p><span class="math display">\[
+A -  B = \{ x \mid x \in A  \wedge x \notin B \}
+\]</span></p>
 <p>Example: <span class="math inline">\(\{43, 9\} - \{9,
 \mathbb{Z}\}  =\)</span></p>
 <p>Example: <span class="math inline">\(\mathbb{Z} -
@@ -1083,27 +1114,32 @@ quantifications where the domain may be infinite?</p>
 rnalen basecount definitions</h1>
 <p><span><em>Recall the definitions</em></span>: The set of RNA strands
 <span class="math inline">\(S\)</span> is defined (recursively) by:
-<span class="math display">\[\begin{array}{ll}
+<span class="math display">\[
+\begin{array}{ll}
 \textrm{Basis Step: } &amp; \texttt{A}\in S, \texttt{C}\in S,
 \texttt{U}\in S, \texttt{G}\in S \\
 \textrm{Recursive Step: } &amp; \textrm{If } s \in S\textrm{ and }b \in
 B \textrm{, then }sb \in S
-\end{array}\]</span> where <span class="math inline">\(sb\)</span> is
-string concatenation.</p>
+\end{array}
+\]</span> where <span class="math inline">\(sb\)</span> is string
+concatenation.</p>
 <p>The function <em>rnalen</em> that computes the length of RNA strands
 in <span class="math inline">\(S\)</span> is defined recursively by:
-<span class="math display">\[\begin{array}{llll}
+<span class="math display">\[
+\begin{array}{llll}
 &amp; &amp; \textit{rnalen} : S &amp; \to \mathbb{Z}^+ \\
 \textrm{Basis Step:} &amp; \textrm{If } b \in B\textrm{ then } &amp;
 \textit{rnalen}(b) &amp; = 1 \\
 \textrm{Recursive Step:} &amp; \textrm{If } s \in S\textrm{ and }b \in
 B\textrm{, then  } &amp; \textit{rnalen}(sb) &amp; = 1 +
 \textit{rnalen}(s)
-\end{array}\]</span></p>
+\end{array}
+\]</span></p>
 <p>The function <em>basecount</em> that computes the number of a given
 base <span class="math inline">\(b\)</span> appearing in a RNA strand
 <span class="math inline">\(s\)</span> is defined recursively by: <span
-class="math display">\[\begin{array}{llll}
+class="math display">\[
+\begin{array}{llll}
 &amp; &amp; \textit{basecount} : S \times B &amp; \to \mathbb{N} \\
 \textrm{Basis Step:} &amp;  \textrm{If } b_1 \in B, b_2 \in B &amp;
 \textit{basecount}(~(b_1, b_2)~) &amp; =
@@ -1119,7 +1155,8 @@ B &amp;\textit{basecount}(~(s b_1, b_2)~) &amp; =
             \textit{basecount}(~(s, b_2)~) &amp; \textrm{when } b_1 \neq
 b_2 \\
         \end{cases}
-\end{array}\]</span></p>
+\end{array}
+\]</span></p>
 <h1 class="unnumbered"
 id="predicates-example-rnalen-basecount">Predicates example rnalen
 basecount</h1>
@@ -1127,21 +1164,24 @@ basecount</h1>
 class="math inline">\(S \times \mathbb{Z}^+\)</span> is defined by, for
 <span class="math inline">\(s \in S\)</span> and <span
 class="math inline">\(n \in \mathbb{Z}^+\)</span>, <span
-class="math display">\[L( ~(s, n)~) = \begin{cases}
+class="math display">\[
+L( ~(s, n)~) = \begin{cases}
 T &amp;\qquad\text{if $rnalen(s) = n$}\\
 F &amp;\qquad\text{otherwise}\\
-\end{cases}\]</span> In other words, <span
+\end{cases}
+\]</span> In other words, <span
 class="math inline">\(L(~(s,n)~)\)</span> means <span
 class="math inline">\(rnalen(s) = n\)</span></p>
 <p><span class="math inline">\(BC\)</span> with domain <span
 class="math inline">\(S \times B \times \mathbb{N}\)</span> is defined
 by, for <span class="math inline">\(s \in S\)</span> and <span
 class="math inline">\(b \in B\)</span> and <span class="math inline">\(n
-\in \mathbb{N}\)</span>, <span class="math display">\[BC(~(s, b, n)~) =
-\begin{cases}
+\in \mathbb{N}\)</span>, <span class="math display">\[
+BC(~(s, b, n)~) = \begin{cases}
 T &amp;\qquad\text{if $basecount(~(s,b)~) = n$}\\
 F &amp;\qquad\text{otherwise}\\
-\end{cases}\]</span> In other words, <span
+\end{cases}
+\]</span> In other words, <span
 class="math inline">\(BC(~(s,b,n)~)\)</span> means <span
 class="math inline">\(basecount(~(s,b)~) = n\)</span></p>
 <p>Example where <span class="math inline">\(L\)</span> evaluates to
@@ -1180,37 +1220,46 @@ class="math inline">\(BC\)</span>:</p>
 <ol>
 <li><p>Define the <span><strong>new</strong></span> predicate with
 domain <span class="math inline">\(S \times B\)</span> and rule <span
-class="math display">\[basecount(~(s,b)~) = 3\]</span> Example domain
-element where predicate is <span class="math inline">\(T\)</span>:<br />
+class="math display">\[
+basecount(~(s,b)~) = 3
+\]</span> Example domain element where predicate is <span
+class="math inline">\(T\)</span>:<br />
 </p></li>
 <li><p>Define the <span><strong>new</strong></span> predicate with
 domain <span class="math inline">\(S \times \mathbb{N}\)</span> and rule
-<span class="math display">\[basecount(~(s,\texttt{A})~) = n\]</span>
-Example domain element where predicate is <span
+<span class="math display">\[
+basecount(~(s,\texttt{A})~) = n
+\]</span> Example domain element where predicate is <span
 class="math inline">\(T\)</span>:<br />
 </p></li>
 <li><p>Define the <span><strong>new</strong></span> predicate with
 domain <span class="math inline">\(S \times B\)</span> and rule <span
-class="math display">\[\exists n \in \mathbb{N} ~(basecount(~(s,b)~) =
-n)\]</span> Example domain element where predicate is <span
+class="math display">\[
+\exists n \in \mathbb{N} ~(basecount(~(s,b)~) = n)
+\]</span> Example domain element where predicate is <span
 class="math inline">\(T\)</span>:<br />
 </p></li>
 <li><p>Define the <span><strong>new</strong></span> predicate with
 domain <span class="math inline">\(S\)</span> and rule <span
-class="math display">\[\forall b \in B ~(basecount(~(s,b)~) =
-1)\]</span> Example domain element where predicate is <span
+class="math display">\[
+\forall b \in B ~(basecount(~(s,b)~) = 1)
+\]</span> Example domain element where predicate is <span
 class="math inline">\(T\)</span>:<br />
 </p></li>
 </ol>
 <h1 class="unnumbered" id="nested-quantifiers">Nested quantifiers</h1>
 <p><span><strong>Nested quantifiers</strong></span></p>
-<p><span class="math display">\[\forall s \in S ~\forall b \in B
-~\forall n \in \mathbb{N} ~(basecount(~(s,b)~) = n)\]</span></p>
+<p><span class="math display">\[
+\forall s \in S ~\forall b \in B ~\forall n \in \mathbb{N}
+~(basecount(~(s,b)~) = n)
+\]</span></p>
 <p>In English:</p>
 <p>Counterexample that proves this universal quantification is
 false:</p>
-<p><span class="math display">\[~\forall n \in \mathbb{N} ~\forall s \in
-S ~\forall b \in B  ~(basecount(~(s,b)~) = n)\]</span></p>
+<p><span class="math display">\[
+~\forall n \in \mathbb{N} ~\forall s \in S ~\forall b \in
+B  ~(basecount(~(s,b)~) = n)
+\]</span></p>
 <p>In English:</p>
 <p>Counterexample that proves this universal quantification is
 false:</p>
@@ -1381,27 +1430,32 @@ class="math inline">\(p\)</span> is an odd positive integer).</p>
 rnalen basecount definitions</h1>
 <p><span><em>Recall the definitions</em></span>: The set of RNA strands
 <span class="math inline">\(S\)</span> is defined (recursively) by:
-<span class="math display">\[\begin{array}{ll}
+<span class="math display">\[
+\begin{array}{ll}
 \textrm{Basis Step: } &amp; \texttt{A}\in S, \texttt{C}\in S,
 \texttt{U}\in S, \texttt{G}\in S \\
 \textrm{Recursive Step: } &amp; \textrm{If } s \in S\textrm{ and }b \in
 B \textrm{, then }sb \in S
-\end{array}\]</span> where <span class="math inline">\(sb\)</span> is
-string concatenation.</p>
+\end{array}
+\]</span> where <span class="math inline">\(sb\)</span> is string
+concatenation.</p>
 <p>The function <em>rnalen</em> that computes the length of RNA strands
 in <span class="math inline">\(S\)</span> is defined recursively by:
-<span class="math display">\[\begin{array}{llll}
+<span class="math display">\[
+\begin{array}{llll}
 &amp; &amp; \textit{rnalen} : S &amp; \to \mathbb{Z}^+ \\
 \textrm{Basis Step:} &amp; \textrm{If } b \in B\textrm{ then } &amp;
 \textit{rnalen}(b) &amp; = 1 \\
 \textrm{Recursive Step:} &amp; \textrm{If } s \in S\textrm{ and }b \in
 B\textrm{, then  } &amp; \textit{rnalen}(sb) &amp; = 1 +
 \textit{rnalen}(s)
-\end{array}\]</span></p>
+\end{array}
+\]</span></p>
 <p>The function <em>basecount</em> that computes the number of a given
 base <span class="math inline">\(b\)</span> appearing in a RNA strand
 <span class="math inline">\(s\)</span> is defined recursively by: <span
-class="math display">\[\begin{array}{llll}
+class="math display">\[
+\begin{array}{llll}
 &amp; &amp; \textit{basecount} : S \times B &amp; \to \mathbb{N} \\
 \textrm{Basis Step:} &amp;  \textrm{If } b_1 \in B, b_2 \in B &amp;
 \textit{basecount}(~(b_1, b_2)~) &amp; =
@@ -1417,7 +1471,8 @@ B &amp;\textit{basecount}(~(s b_1, b_2)~) &amp; =
             \textit{basecount}(~(s, b_2)~) &amp; \textrm{when } b_1 \neq
 b_2 \\
         \end{cases}
-\end{array}\]</span></p>
+\end{array}
+\]</span></p>
 <h1 class="unnumbered"
 id="alternating-quantifiers-proofs-rna-examples">Alternating quantifiers
 proofs rna examples</h1>
@@ -1462,16 +1517,19 @@ class="math display">\[rnalen(s) = 1\]</span> which is greater than
 class="math inline">\(s_0\)</span> and some base <span
 class="math inline">\(b\)</span> such that <span class="math inline">\(s
 = s_0 b\)</span>. We will show <span><em>(the stronger
-claim)</em></span> that <span class="math display">\[\forall u \in S
-~\forall b \in B ~( ~\textit{rnalen}(u) &gt;0  \to
-    \textit{rnalen}(ub) &gt;0 ~)\]</span> Consider an arbitrary RNA
-strand <span class="math inline">\(u\)</span> and an arbitrary base
-<span class="math inline">\(b\)</span>, and assume towards a direct
+claim)</em></span> that <span class="math display">\[
+\forall u \in S ~\forall b \in B ~( ~\textit{rnalen}(u) &gt;0  \to
+    \textit{rnalen}(ub) &gt;0 ~)
+\]</span> Consider an arbitrary RNA strand <span
+class="math inline">\(u\)</span> and an arbitrary base <span
+class="math inline">\(b\)</span>, and assume towards a direct
 proof,<span class="math inline">\(~~{\phantom{ this is the induction
-hypothesis}}~~\)</span> that <span class="math display">\[rnalen(u) &gt;
-0\]</span> We need to show that <span class="math inline">\(rnalen(ub)
-&gt; 0\)</span>. <span class="math display">\[rnalen(ub) = 1 + rnalen
-(u) &gt; 1 + 0 = 1 &gt; 0\]</span> as required.</p>
+hypothesis}}~~\)</span> that <span class="math display">\[
+rnalen(u) &gt; 0
+\]</span> We need to show that <span class="math inline">\(rnalen(ub)
+&gt; 0\)</span>. <span class="math display">\[
+rnalen(ub) = 1 + rnalen (u) &gt; 1 + 0 = 1 &gt; 0
+\]</span> as required.</p>
 <h1 class="unnumbered" id="proof-strategies-structural-induction">Proof
 strategies structural induction</h1>
 <h1 class="unnumbered"
@@ -1497,9 +1555,11 @@ class="math display">\[\begin{align*}
 class="math inline">\(rnalen\)</span> and <span
 class="math inline">\(basecount\)</span>:</p>
 <p><span><strong>Recursive Case</strong></span>: We will prove that
-<span class="math display">\[\forall u \in S ~\forall b \in B ~(
-~rnalen(u) \geq basecount(~(u, \texttt{A})~) \to
-    rnalen(ub) \geq basecount(~(ub, \texttt{A})~)\]</span></p>
+<span class="math display">\[
+\forall u \in S ~\forall b \in B ~( ~rnalen(u) \geq basecount(~(u,
+\texttt{A})~) \to
+    rnalen(ub) \geq basecount(~(ub, \texttt{A})~)
+\]</span></p>
 <p>Consider arbitrary RNA strand <span class="math inline">\(u\)</span>
 and arbitrary base <span class="math inline">\(b\)</span>. Assume, as
 the <span><strong>induction hypothesis</strong></span>, that <span
@@ -1508,9 +1568,9 @@ basecount(~(u,\texttt{A})~)\)</span>. We need to show that <span
 class="math inline">\(rnalen(ub) \geq basecount(~(ub,
 \texttt{A})~)\)</span>.</p>
 <p>Using the recursive step in the definition of the function <span
-class="math inline">\(rnalen\)</span>: <span
-class="math display">\[rnalen(ub) = 1 + rnalen(u)\]</span> The recursive
-step in the definition of the function <span
+class="math inline">\(rnalen\)</span>: <span class="math display">\[
+rnalen(ub) = 1 + rnalen(u)
+\]</span> The recursive step in the definition of the function <span
 class="math inline">\(basecount\)</span> has two cases. We notice that
 <span class="math inline">\(b = \texttt{A}\lor b \neq
 \texttt{A}\)</span> and we proceed by cases.</p>
@@ -1518,26 +1578,28 @@ class="math inline">\(basecount\)</span> has two cases. We notice that
 \texttt{A}\)</span>.</p>
 <p>Using the first case in the recursive step in the definition of the
 function <span class="math inline">\(basecount\)</span>: <span
-class="math display">\[basecount(~(ub, \texttt{A})~) = 1 +
-basecount(~(u,\texttt{A})~)\]</span> By the <span><strong>induction
-hypothesis</strong></span>, we know that <span
-class="math inline">\(basecount(~(u,\texttt{A})~) \leq
-rnalen(u)\)</span> so: <span class="math display">\[basecount(~(ub,
-\texttt{A})~) = 1 + basecount(~(u,\texttt{A})~) \leq 1 + rnalen(u) =
-rnalen (ub)\]</span> and, thus, <span
+class="math display">\[
+basecount(~(ub, \texttt{A})~) = 1 + basecount(~(u,\texttt{A})~)
+\]</span> By the <span><strong>induction hypothesis</strong></span>, we
+know that <span class="math inline">\(basecount(~(u,\texttt{A})~) \leq
+rnalen(u)\)</span> so: <span class="math display">\[
+basecount(~(ub, \texttt{A})~) = 1 + basecount(~(u,\texttt{A})~) \leq 1 +
+rnalen(u) = rnalen (ub)
+\]</span> and, thus, <span
 class="math inline">\(basecount(~(ub,\texttt{A})~) \leq
 rnalen(ub)\)</span>, as required.</p>
 <p><span><em>Case ii.</em></span> Assume <span class="math inline">\(b
 \neq \texttt{A}\)</span>.</p>
 <p>Using the second case in the recursive step in the definition of the
 function <span class="math inline">\(basecount\)</span>: <span
-class="math display">\[basecount(~(ub, \texttt{A})~) =
-basecount(~(u,\texttt{A})~)\]</span> By the <span><strong>induction
-hypothesis</strong></span>, we know that <span
-class="math inline">\(basecount(~(u,\texttt{A})~) \leq
-rnalen(u)\)</span> so: <span class="math display">\[basecount(~(ub,
-\texttt{A})~) = basecount(~(u,\texttt{A})~) \leq rnalen(u) &lt; 1 +
-rnalen(u) = rnalen (ub)\]</span> and, thus, <span
+class="math display">\[
+basecount(~(ub, \texttt{A})~) = basecount(~(u,\texttt{A})~)
+\]</span> By the <span><strong>induction hypothesis</strong></span>, we
+know that <span class="math inline">\(basecount(~(u,\texttt{A})~) \leq
+rnalen(u)\)</span> so: <span class="math display">\[
+basecount(~(ub, \texttt{A})~) = basecount(~(u,\texttt{A})~) \leq
+rnalen(u) &lt; 1 + rnalen(u) = rnalen (ub)
+\]</span> and, thus, <span
 class="math inline">\(basecount(~(ub,\texttt{A})~) \leq
 rnalen(ub)\)</span>, as required.</p>
 <h1 class="unnumbered" id="proofs-signposting-kinds-of-claims">Proofs
@@ -1582,8 +1644,9 @@ then } &amp;sumPow(x+1) = sumPow(x) + 2^{x+1}
 <p><span class="math inline">\(sumPow(1) =\)</span></p>
 <p><span class="math inline">\(sumPow(2) =\)</span></p>
 <p>Fill in the blanks in the following proof of <span
-class="math display">\[\forall n \in \mathbb{N}~(sumPow(n) = 2^{n+1} -
-1)\]</span></p>
+class="math display">\[
+\forall n \in \mathbb{N}~(sumPow(n) = 2^{n+1} - 1)
+\]</span></p>
 <p><span><strong>Proof</strong></span>: Since <span
 class="math inline">\(\mathbb{N}\)</span> is recursively defined, we
 proceed by <u></u>.</p>
@@ -1597,15 +1660,16 @@ Since <span class="math inline">\(1=1\)</span>, the equality holds.</p>
 natural number <span class="math inline">\(n\)</span> and assume, as the
 <u></u> that <span class="math inline">\(sumPow(n) = 2^{n+1} -
 1\)</span>. We need to show that <u></u>. Evaluating each side: <span
-class="math display">\[LHS = sumPow(n+1) \overset{\text{rec def}}{=}
-sumPow(n)  + 2^{n+1}\overset{\text{IH}}{=} (2^{n+1} - 1) +
-2^{n+1}.\]</span> <span class="math display">\[RHS = 2^{(n+1)+1}- 1
-\overset{\text{exponent rules}}{=} 2 \cdot 2^{n+1} -1  = \left(2^{n+1} +
-2^{n+1} \right) - 1
-\overset{\text{regrouping}}{=}  (2^{n+1} - 1) + 2^{n+1}\]</span> Thus,
-<span class="math inline">\(LHS = RHS\)</span>. The structural induction
-is complete and we have proved the universal generalization. <span
-class="math inline">\(\square\)</span></p>
+class="math display">\[
+LHS = sumPow(n+1) \overset{\text{rec def}}{=} sumPow(n)  +
+2^{n+1}\overset{\text{IH}}{=} (2^{n+1} - 1) + 2^{n+1}.
+\]</span> <span class="math display">\[
+RHS = 2^{(n+1)+1}- 1 \overset{\text{exponent rules}}{=} 2 \cdot 2^{n+1}
+-1  = \left(2^{n+1} + 2^{n+1} \right) - 1
+\overset{\text{regrouping}}{=}  (2^{n+1} - 1) + 2^{n+1}
+\]</span> Thus, <span class="math inline">\(LHS = RHS\)</span>. The
+structural induction is complete and we have proved the universal
+generalization. <span class="math inline">\(\square\)</span></p>
 <h1 class="unnumbered" id="proof-strategy-strong-induction">Proof
 strategy strong induction</h1>
 <h1 class="unnumbered" id="binary-expansions-exist-proof">Binary
@@ -1629,8 +1693,9 @@ positive integer <span class="math inline">\(k\)</span> and coefficients
 <span class="math inline">\(a_i\)</span> is <span
 class="math inline">\(0\)</span> or <span
 class="math inline">\(1\)</span> and <span class="math inline">\(a_{k-1}
-\neq 0\)</span>, and <span class="math display">\[n = \sum_{i=1}^{k-1}
-a_i 2^i\]</span></p>
+\neq 0\)</span>, and <span class="math display">\[
+n = \sum_{i=1}^{k-1} a_i 2^i
+\]</span></p>
 <p><span><strong>Basis step</strong></span>: WTS property is true about
 <span class="math inline">\(1\)</span>.</p>
 <p><span><strong>Recursive step</strong></span>: Consider an arbitrary
@@ -1651,14 +1716,16 @@ class="math inline">\(a_{k-1}, \ldots, a_0\)</span> such that each <span
 class="math inline">\(a_i\)</span> is <span
 class="math inline">\(0\)</span> or <span
 class="math inline">\(1\)</span>, <span class="math inline">\(a_{k-1} =
-1\)</span>, and <span class="math display">\[\sum_{i=0}^{k-1} a_i 2^i =
-(n+1) \textbf{ div } 2\]</span> Define the collection of coefficients
-<span class="math display">\[c_{j} =
+1\)</span>, and <span class="math display">\[
+\sum_{i=0}^{k-1} a_i 2^i = (n+1) \textbf{ div } 2
+\]</span> Define the collection of coefficients <span
+class="math display">\[
+c_{j} =
    \begin{cases}
         a_{j-1} \qquad&amp;\text{if $1 \leq j \leq k$}\\
         (n+1) \textbf{ mod } 2 &amp;\text{if $j = 0$}
-   \end{cases}\]</span> Calculating: <span
-class="math display">\[\begin{alignat*}
+   \end{cases}
+\]</span> Calculating: <span class="math display">\[\begin{alignat*}
 {2}
     \sum_{j=0}^k c_j 2^j &amp;= c_0 + \sum_{j=1}^k c_j 2^j
     = c_0 + \sum_{i=0}^{k-1} c_{i+1} 2^{i+1} &amp;\qquad
@@ -1681,11 +1748,13 @@ required.</p>
 definition</h1>
 <p><span><strong>Definition</strong></span> The set of linked lists of
 natural numbers <span class="math inline">\(L\)</span> is defined
-recursively by <span class="math display">\[\begin{array}{ll}
+recursively by <span class="math display">\[
+\begin{array}{ll}
     \textrm{Basis Step: } &amp; [] \in L \\
     \textrm{Recursive Step: } &amp; \textrm{If } l \in L\textrm{ and }n
 \in \mathbb{N} \textrm{, then } (n, l) \in L
-\end{array}\]</span></p>
+\end{array}
+\]</span></p>
 <h1 class="unnumbered" id="linked-lists-examples">Linked lists
 examples</h1>
 <p>Visually:</p>
@@ -1697,30 +1766,36 @@ length definition</h1>
 <p><span><strong>Definition</strong></span>: The length of a linked list
 of natural numbers <span class="math inline">\(L\)</span>, <span
 class="math inline">\(length: L \to \mathbb{N}\)</span> is defined by
-<span class="math display">\[\begin{array}{llll}
+<span class="math display">\[
+\begin{array}{llll}
 \textrm{Basis Step:} &amp;  &amp; length(~[]~) &amp;= 0 \\
 \textrm{Recursive Step:} &amp; \textrm{If } l \in L\textrm{ and }n \in
 \mathbb{N}\textrm{, then  } &amp; length(~(n, l)~)  &amp;= 1+ length(l)
-\end{array}\]</span></p>
+\end{array}
+\]</span></p>
 <h1 class="unnumbered" id="linked-lists-prepend-definition">Linked lists
 prepend definition</h1>
 <p><span><strong>Definition</strong></span>: The function <span
 class="math inline">\(prepend : L \times \mathbb{N} \to L\)</span> that
 adds an element at the front of a linked list is defined by <span
-class="math display">\[\phantom{prepend(~(l, n)~) = (n, l)}\]</span></p>
+class="math display">\[
+\phantom{prepend(~(l, n)~) = (n, l)}
+\]</span></p>
 <h1 class="unnumbered" id="linked-list-append-definition">Linked list
 append definition</h1>
 <p><span><strong>Definition</strong></span> The function <span
 class="math inline">\(append : L \times \mathbb{N} \to L\)</span> that
 adds an element at the end of a linked list is defined by <span
-class="math display">\[\begin{array}{llll}
+class="math display">\[
+\begin{array}{llll}
 \textrm{Basis Step:} &amp; \textrm{If } m \in \mathbb{N}\textrm{ then }
 &amp; \phantom{append(~([], m)~)} &amp; \phantom{= (m, []) }\\
 \textrm{Recursive Step:} &amp; \textrm{If } l \in L\textrm{ and }n \in
 \mathbb{N}\textrm{ and }m \in \mathbb{N}\textrm{, then  } &amp;
 \phantom{append(~(~(n, l), m~)~) } &amp;\phantom{= (n, append(~(l,
 m)~)~)}
-\end{array}\]</span></p>
+\end{array}
+\]</span></p>
 <h1 class="unnumbered" id="linked-list-append-length-claim-proof">Linked
 list append length claim proof</h1>
 <p><span><strong>Claim</strong></span>: <span
@@ -1797,8 +1872,9 @@ techniques, and applying definitions.</td>
 <p>Consider an arbitrary: <span class="math inline">\(l&#39; \in
 L\)</span>, <span class="math inline">\(n \in \mathbb{N}\)</span>, and
 we assume as the <span><strong>induction hypothesis</strong></span>
-that: <span class="math display">\[length(~append(~(l&#39;, 100~)~)~)
-&gt; length(l&#39;)\]</span> Our goal is to show that <span
+that: <span class="math display">\[
+length(~append(~(l&#39;, 100~)~)~) &gt; length(l&#39;)
+\]</span> Our goal is to show that <span
 class="math inline">\(length(~append( ~(~(n,l&#39;), 100~)~)~) &gt;
 length(~(n,l&#39;)~)\)</span> is also true. We start by working with one
 side of the candidate inequality: <span
@@ -1823,11 +1899,13 @@ strategy proof by contradiction</h1>
 definition</h1>
 <p>The <span><strong>set of rational numbers</strong></span>, <span
 class="math inline">\(\mathbb{Q}\)</span> is defined as <span
-class="math display">\[\left\{ \frac{p}{q} \mid p \in \mathbb{Z}  \text{
-and  } q  \in \mathbb{Z} \text{ and } q \neq  0 \right\}
+class="math display">\[
+\left\{ \frac{p}{q} \mid p \in \mathbb{Z}  \text{ and  } q  \in
+\mathbb{Z} \text{ and } q \neq  0 \right\}
 \text{~~~~or, equivalently,~~~~}
 \{ x  \in  \mathbb{R} \mid \exists p \in \mathbb{Z}  \exists q \in
-\mathbb{Z}^+ ( p =  x \cdot q) \}\]</span></p>
+\mathbb{Z}^+ ( p =  x \cdot q) \}
+\]</span></p>
 <p><span><em>Extra practice</em></span>: Use the definition of set
 equality to prove that the definitions above give the same set.</p>
 <h1 class="unnumbered" id="proof-by-contradiction-irrational">Proof by
@@ -1871,11 +1949,13 @@ r)\)</span>.</p>
 <p>Assume that <span class="math inline">\(\sqrt{2} \in
 \mathbb{Q}\)</span>. Namely, there are positive integers <span
 class="math inline">\(p, q\)</span> such that <span
-class="math display">\[\sqrt{2} = \frac{p}{q}\]</span> Let <span
-class="math inline">\(a= \frac{p}{gcd( ~(p,q)~)}\)</span>, <span
-class="math inline">\(b = \frac{q}{gcd(~(p,q)~)}\)</span>, then <span
-class="math display">\[\sqrt{2} = \frac{a}{b} \qquad \text{and} \qquad
-gcd(~(a,b)~) = 1\]</span></p>
+class="math display">\[
+\sqrt{2} = \frac{p}{q}
+\]</span> Let <span class="math inline">\(a= \frac{p}{gcd(
+~(p,q)~)}\)</span>, <span class="math inline">\(b =
+\frac{q}{gcd(~(p,q)~)}\)</span>, then <span class="math display">\[
+\sqrt{2} = \frac{a}{b} \qquad \text{and} \qquad gcd(~(a,b)~) = 1
+\]</span></p>
 <p>By Lemma 1, <span class="math inline">\(a\)</span> and <span
 class="math inline">\(b\)</span> are not both even. We define <span
 class="math inline">\(r\)</span> to be the statement “<span
@@ -1890,10 +1970,12 @@ is an integer<span class="math inline">\(, a^2\)</span> is even.</p>
 class="math inline">\(a\)</span> is even too. So, by definition of even,
 there is some integer (call it <span class="math inline">\(c\)</span>),
 such that <span class="math inline">\(a = 2c\)</span>.</p>
-<p>Plugging into the equation: <span class="math display">\[2b^2 = a^2 =
-(2c)^2 = 4c^2\]</span> and dividing both sides by <span
-class="math inline">\(2\)</span> <span class="math display">\[b^2 =
-2c^2\]</span> and since <span class="math inline">\(c^2\)</span> is an
+<p>Plugging into the equation: <span class="math display">\[
+2b^2 = a^2 = (2c)^2 = 4c^2
+\]</span> and dividing both sides by <span
+class="math inline">\(2\)</span> <span class="math display">\[
+b^2 = 2c^2
+\]</span> and since <span class="math inline">\(c^2\)</span> is an
 integer, <span class="math inline">\(b^2\)</span> is even. By Lemma 2,
 <span class="math inline">\(b\)</span> is even too. Thus, <span
 class="math inline">\(a\)</span> is even and <span
@@ -1930,11 +2012,13 @@ class="math inline">\(\underline{\phantom{\hspace{1in}}}\)</span>,   the
 <span><strong>base <span class="math inline">\(b\)</span> fixed-width
 <span class="math inline">\(w\)</span> expansion of <span
 class="math inline">\(n\)</span></strong></span> is <span
-class="math display">\[(a_{w-1} \cdots a_1 a_0)_{b,w}\]</span> where
-<span class="math inline">\(a_0, a_1, \ldots, a_{w-1}\)</span> are
-nonnegative integers less than <span class="math inline">\(b\)</span>
-and <span class="math display">\[n =  \sum_{i=0}^{w-1} a_{i}
-b^{i}\]</span></p>
+class="math display">\[
+(a_{w-1} \cdots a_1 a_0)_{b,w}
+\]</span> where <span class="math inline">\(a_0, a_1, \ldots,
+a_{w-1}\)</span> are nonnegative integers less than <span
+class="math inline">\(b\)</span> and <span class="math display">\[
+n =  \sum_{i=0}^{w-1} a_{i} b^{i}
+\]</span></p>
 <h1 class="unnumbered" id="fixed-width-example">Fixed width example</h1>
 <div class="center">
 <table>
@@ -2641,30 +2725,120 @@ class="math inline">\(n\)</span>-tuple is an element of the collection
 <p>We call <span class="math inline">\(Rt_5\)</span> the set of all
 ratings <span class="math inline">\(5\)</span>-tuples.</p>
 <p>Define <span class="math inline">\(d: Rt_5 \times Rt_5 \to
-\mathbb{N}\)</span> by <span class="math display">\[d (~(~ (x_1, x_2,
-x_3, x_4, x_5), (y_1, y_2, y_3, y_4, y_5) ~) ~) = \sum_{i=1}^5 |x_i -
-y_i|\]</span></p>
+\mathbb{N}\)</span> by <span class="math display">\[
+d (~(~ (x_1, x_2, x_3, x_4, x_5), (y_1, y_2, y_3, y_4, y_5) ~) ~) =
+\sum_{i=1}^5 |x_i - y_i|
+\]</span></p>
 <p>Consider the following binary relations on <span
-class="math inline">\(Rt_5\)</span>. <span
-class="math display">\[E_{proj} =  \{ ( ~(x_1, x_2, x_3, x_4, x_5),
-(y_1, y_2, y_3, y_4, y_5)~) \in
+class="math inline">\(Rt_5\)</span>. <span class="math display">\[
+E_{proj} =  \{ ( ~(x_1, x_2, x_3, x_4, x_5), (y_1, y_2, y_3, y_4, y_5)~)
+\in
          Rt_5 \times Rt_5 ~\mid~(x_1 = y_1) \land  (x_2 = y_2) \land
-(x_3 = y_3) \}\]</span></p>
+(x_3 = y_3) \}
+\]</span></p>
 <p>Example ordered pair in <span
 class="math inline">\(E_{proj}\)</span>:</p>
 <p>Reflexive? Symmetric? Transitive? Antisymmetric?</p>
-<p><span class="math display">\[E_{dist} =  \{ (u,v) \in Rt_5 \times
-Rt_5 ~\mid~ d( ~(u,v)~ ) \leq 2 \}\]</span> Example ordered pair in
-<span class="math inline">\(E_{dist}\)</span>:</p>
+<p><span class="math display">\[
+E_{dist} =  \{ (u,v) \in Rt_5 \times Rt_5 ~\mid~ d( ~(u,v)~ ) \leq 2 \}
+\]</span> Example ordered pair in <span
+class="math inline">\(E_{dist}\)</span>:</p>
 <p>Reflexive? Symmetric? Transitive? Antisymmetric?</p>
-<p><span class="math display">\[E_{circ} =  \{ (u,v) \in Rt_5 \times
-Rt_5 ~\mid~ d(~ ( ~(0,0,0,0,0)~, u)~ ) =  d( ~(~(0,0,0,0,0),v~)~)
-\}\]</span> Example ordered pair in <span
+<p><span class="math display">\[
+E_{circ} =  \{ (u,v) \in Rt_5 \times Rt_5 ~\mid~ d(~ ( ~(0,0,0,0,0)~,
+u)~ ) =  d( ~(~(0,0,0,0,0),v~)~) \}
+\]</span> Example ordered pair in <span
 class="math inline">\(E_{circ}\)</span>:</p>
 <p>Reflexive? Symmetric? Transitive? Antisymmetric?</p>
 <p>The partition of <span class="math inline">\(Rt_5\)</span> defined by
 <span class="math inline">\(\underline{\phantom{E_{proj}}}\)</span>
 is</p>
+<p><span class="math inline">\(\begin{aligned}
+    \{ ~~ \{~ &amp;(-1,-1,-1,-1,-1), (-1,-1,-1,-1,0), (-1,-1,-1,-1,1),
+     (-1,-1,-1,0,-1), (-1,-1,-1,0,0), (-1,-1,-1,0,1),
+     (-1,-1,-1,1,-1), (-1,-1,-1,1,0), (-1,-1,-1,1,1) ~\},\\
+    ~~ \{~ &amp;(-1,-1,0,-1,-1), (-1,-1,0,-1,0), (-1,-1,0,-1,1),
+    (-1,-1,0,0,-1), (-1,-1,0,0,0), (-1,-1,0,0,1),
+    (-1,-1,0,1,-1), (-1,-1,0,1,0), (-1,-1,0,1,1) ~\},\\
+    ~~ \{~ &amp;(-1,-1,1,-1,-1), (-1,-1,1,-1,0), (-1,-1,1,-1,1),
+    (-1,-1,1,0,-1), (-1,-1,1,0,0), (-1,-1,1,0,1),
+    (-1,-1,1,1,-1), (-1,-1,1,1,0), (-1,-1,1,1,1) ~\},\\
+    ~~ \{~ &amp;(-1,0,-1,-1,-1), (-1,0,-1,-1,0), (-1,0,-1,-1,1),
+    (-1,0,-1,0,-1), (-1,0,-1,0,0), (-1,0,-1,0,1),
+    (-1,0,-1,1,-1), (-1,0,-1,1,0), (-1,0,-1,1,1) ~\},\\
+    ~~ \{~ &amp;(-1,0,0,-1,-1), (-1,0,0,-1,0), (-1,0,0,-1,1),
+    (-1,0,0,0,-1), (-1,0,0,0,0), (-1,0,0,0,1),
+    (-1,0,0,1,-1), (-1,0,0,1,0), (-1,0,0,1,1) ~\},\\
+    ~~ \{~ &amp;(-1,0,1,-1,-1), (-1,0,1,-1,0), (-1,0,1,-1,1),
+    (-1,0,1,0,-1), (-1,0,1,0,0), (-1,0,1,0,1),
+    (-1,0,1,1,-1), (-1,0,1,1,0), (-1,0,1,1,1) ~\},\\
+    ~~ \{~ &amp;(-1,1,-1,-1,-1), (-1,1,-1,-1,0), (-1,1,-1,-1,1),
+    (-1,1,-1,0,-1), (-1,1,-1,0,0), (-1,1,-1,0,1),
+    (-1,1,-1,1,-1), (-1,1,-1,1,0), (-1,1,-1,1,1) ~\},\\
+    ~~ \{~ &amp;(-1,1,0,-1,-1), (-1,1,0,-1,0), (-1,1,0,-1,1),
+    (-1,1,0,0,-1), (-1,1,0,0,0), (-1,1,0,0,1),
+    (-1,1,0,1,-1), (-1,1,0,1,0), (-1,1,0,1,-1) ~\},\\
+    ~~ \{~ &amp;(-1,1,1,-1,-1), (-1,1,1,-1,0), (-1,1,1,-1,1),
+    (-1,1,1,0,-1), (-1,1,1,0,0), (-1,1,1,0,1),
+    (-1,1,1,1,-1), (-1,1,1,1,0), (-1,1,1,1,1) ~\},\\
+   %%
+   ~~ \{~ &amp;(0,-1,-1,-1,-1), (0,-1,-1,-1,0), (0,-1,-1,-1,1),
+   (0,-1,-1,0,-1), (0,-1,-1,0,0), (0,-1,-1,0,1),
+   (0,-1,-1,1,-1), (0,-1,-1,1,0), (0,-1,-1,1,1) ~\},\\
+  ~~ \{~ &amp;(0,-1,0,-1,-1), (0,-1,0,-1,0), (0,-1,0,-1,1),
+  (0,-1,0,0,-1), (0,-1,0,0,0), (0,-1,0,0,1),
+  (0,-1,0,1,-1), (0,-1,0,1,0), (0,-1,0,1,1) ~\},\\
+  ~~ \{~ &amp;(0,-1,1,-1,-1), (0,-1,1,-1,0), (0,-1,1,-1,1),
+  (0,-1,1,0,-1), (0,-1,1,0,0), (0,-1,1,0,1),
+  (0,-1,1,1,-1), (0,-1,1,1,0), (0,-1,1,1,1) ~\},\\
+  ~~ \{~ &amp;(0,0,-1,-1,-1), (0,0,-1,-1,0), (0,0,-1,-1,1),
+  (0,0,-1,0,-1), (0,0,-1,0,0), (0,0,-1,0,1),
+  (0,0,-1,1,-1), (0,0,-1,1,0), (0,0,-1,1,1) ~\},\\
+  ~~ \{~ &amp;(0,0,0,-1,-1), (0,0,0,-1,0), (0,0,0,-1,1),
+  (0,0,0,0,-1),(0,0,0,0,0), (0,0,0,0,1),
+  (0,0,0,1,-1),(0,0,0,1,0), (0,0,0,1,1) ~\},\\
+  ~~ \{~ &amp;(0,0,1,-1,-1), (0,0,1,-1,0), (0,0,1,-1,1),
+  (0,0,1,0,-1), (0,0,1,0,0), (0,0,1,0,1),
+  (0,0,1,1,-1), (0,0,1,1,0), (0,0,1,1,1) ~\},\\
+  ~~ \{~ &amp;(0,1,-1,-1,-1), (0,1,-1,-1,0), (0,1,-1,-1,1),
+  (0,1,-1,0,-1), (0,1,-1,0,0), (0,1,-1,0,1),
+  (0,1,-1,1,-1), (0,1,-1,1,0), (0,1,-1,1,1) ~\},\\
+  ~~ \{~ &amp;(0,1,0,-1,-1), (0,1,0,-1,0), (0,1,0,-1,1),
+  (0,1,0,0,-1), (0,1,0,0,0), (0,1,0,0,1),
+  (0,1,0,1,-1), (0,1,0,1,0), (0,1,0,1,-1) ~\},\\
+  ~~ \{~ &amp;(0,1,1,-1,-1), (0,1,1,-1,0), (0,1,1,-1,1),
+  (0,1,1,0,-1), (0,1,1,0,0), (0,1,1,0,1),
+  (0,1,1,1,-1), (0,1,1,1,0), (0,1,1,1,1) ~\},\\
+      %%
+    ~~ \{~ &amp;(1,-1,-1,-1,-1), (1,-1,-1,-1,0), (1,-1,-1,-1,1),
+    (1,-1,-1,0,-1),(1,-1,-1,0,0), (1,-1,-1,0,1),
+    (1,-1,-1,1,-1), (1,-1,-1,1,0), (1,-1,-1,1,1) ~\},\\
+   ~~ \{~ &amp;(1,-1,0,-1,-1), (1,-1,0,-1,0), (1,-1,0,-1,1),
+   (1,-1,0,0,-1), (1,-1,0,0,0), (1,-1,0,0,1),
+   (1,-1,0,1,-1), (1,-1,0,1,0), (1,-1,0,1,1) ~\},\\
+   ~~ \{~ &amp;(1,-1,1,-1,-1), (1,-1,1,-1,0), (1,-1,1,-1,1),
+   (1,-1,1,0,-1), (1,-1,1,0,0), (1,-1,1,0,1),
+   (1,-1,1,1,-1), (1,-1,1,1,0), (1,-1,1,1,1) ~\},\\
+   ~~ \{~ &amp;(1,0,-1,-1,-1), (1,0,-1,-1,0), (1,0,-1,-1,1),
+   (1,0,-1,0,-1), (1,0,-1,0,0), (1,0,-1,0,1),
+   (1,0,-1,1,-1), (1,0,-1,1,0), (1,0,-1,1,1) ~\},\\
+   ~~ \{~ &amp;(1,0,0,-1,-1), (1,0,0,-1,0), (1,0,0,-1,1),
+   (1,0,0,0,-1), (1,0,0,0,0), (1,0,0,0,1),
+   (1,0,0,1,-1), (1,0,0,1,0), (1,0,0,1,1) ~\},\\
+   ~~ \{~ &amp;(1,0,1,-1,-1), (1,0,1,-1,0), (1,0,1,-1,1),
+   (1,0,1,0,-1), (1,0,1,0,0), (1,0,1,0,1),
+   (1,0,1,1,-1), (1,0,1,1,0), (1,0,1,1,1) ~\},\\
+   ~~ \{~ &amp;(1,1,-1,-1,-1), (1,1,-1,-1,0), (1,1,-1,-1,1),
+   (1,1,-1,0,-1), (1,1,-1,0,0), (1,1,-1,0,1),
+   (1,1,-1,1,-1), (1,1,-1,1,0), (1,1,-1,1,1) ~\},\\
+   ~~ \{~ &amp;(1,1,0,-1,-1), (1,1,0,-1,0), (1,1,0,-1,1),
+   (1,1,0,0,-1), (1,1,0,0,0), (1,1,0,0,1),
+   (1,1,0,1,-1), (1,1,0,1,0), (1,1,0,1,-1) ~\},\\
+   ~~ \{~ &amp;(1,1,1,-1,-1), (1,1,1,-1,0), (1,1,1,-1,1),
+   (1,1,1,0,-1), (1,1,1,0,0), (1,1,1,0,1),
+   (1,1,1,1,-1), (1,1,1,1,0), (1,1,1,1,1) ~\}\\
+\} \qquad &amp; \\
+\end{aligned}\)</span></p>
 <p>The partition of <span class="math inline">\(Rt_5\)</span> defined by
 <span class="math inline">\(E = \underline{\phantom{E_{circ}}}\)</span>
 is</p>
@@ -2688,20 +2862,25 @@ tasks you with designing an algorithm for producing a clustering of
 users based on their movie interests, so that customized homepages can
 be engineered for each group.</p>
 <p>Your idea: equivalence relations!</p>
-<p><span class="math display">\[E_{id} = \{ ( ~(x_1, x_2, x_3, x_4,
-x_5), (x_1, x_2, x_3, x_4, x_5)~) \mid
-    (x_1, x_2, x_3, x_4, x_5) \in Rt_5  \}\]</span></p>
+<p><span class="math display">\[
+E_{id} = \{ ( ~(x_1, x_2, x_3, x_4, x_5), (x_1, x_2, x_3, x_4, x_5)~)
+\mid
+    (x_1, x_2, x_3, x_4, x_5) \in Rt_5  \}
+\]</span></p>
 <p><span><em>Describe how each homepage should be designed
 …</em></span></p>
-<p><span class="math display">\[E_{proj} =  \{ ( ~(x_1, x_2, x_3, x_4,
-x_5), (y_1, y_2, y_3, y_4, y_5)~) \in
+<p><span class="math display">\[
+E_{proj} =  \{ ( ~(x_1, x_2, x_3, x_4, x_5), (y_1, y_2, y_3, y_4, y_5)~)
+\in
          Rt_5 \times Rt_5 ~\mid~(x_1 = y_1) \land  (x_2 = y_2) \land
-(x_3 = y_3) \}\]</span></p>
+(x_3 = y_3) \}
+\]</span></p>
 <p><span><em>Describe how each homepage should be designed
 …</em></span></p>
-<p><span class="math display">\[E_{circ} =  \{ (u,v) \in Rt_5 \times
-Rt_5 ~\mid~ d(~ ( ~(0,0,0,0,0)~, u)~ ) =  d( ~(~(0,0,0,0,0),v~)~)
-\}\]</span></p>
+<p><span class="math display">\[
+E_{circ} =  \{ (u,v) \in Rt_5 \times Rt_5 ~\mid~ d(~ ( ~(0,0,0,0,0)~,
+u)~ ) =  d( ~(~(0,0,0,0,0),v~)~) \}
+\]</span></p>
 <p><span><em>Describe how each homepage should be designed
 …</em></span></p>
 <h1 class="unnumbered" id="set-construction-final-review">Set
@@ -2710,13 +2889,15 @@ construction final review</h1>
 class="math inline">\(B = \{\texttt{A}, \texttt{C}, \texttt{G},
 \texttt{U}\}\)</span>. The set of RNA strands <span
 class="math inline">\(S\)</span> is defined (recursively) by: <span
-class="math display">\[\begin{array}{ll}
+class="math display">\[
+\begin{array}{ll}
 \textrm{Basis Step: } &amp; \texttt{A}\in S, \texttt{C}\in S,
 \texttt{U}\in S, \texttt{G}\in S \\
 \textrm{Recursive Step: } &amp; \textrm{If } s \in S\textrm{ and }b \in
 B \textrm{, then }sb \in S
-\end{array}\]</span> where <span class="math inline">\(sb\)</span> is
-string concatenation.</p>
+\end{array}
+\]</span> where <span class="math inline">\(sb\)</span> is string
+concatenation.</p>
 <p>Each of the sets below is described using set builder notation.
 Rewrite them using the roster method.</p>
 <ul>
@@ -2756,11 +2937,12 @@ as many $\texttt{C}$s as $\texttt{A}$s in $s$ and $s$ has length $6$}
 final review</h1>
 <p>Let <span class="math inline">\(W = \mathcal{P}( \{
 1,2,3,4,5\})\)</span>. Consider the statement <span
-class="math display">\[\forall A \in W~ \forall B \in W ~ \forall C \in
-W~ ((A \cap B = A \cap C) \to (B=C) )\]</span> Translate the statement
-to English. Negate the statement and translate this negation to English.
-Decide whether the original statement or its negation is true and
-justify your decision.</p>
+class="math display">\[
+\forall A \in W~ \forall B \in W ~ \forall C \in W~ ((A \cap B = A \cap
+C) \to (B=C) )
+\]</span> Translate the statement to English. Negate the statement and
+translate this negation to English. Decide whether the original
+statement or its negation is true and justify your decision.</p>
 <h1 class="unnumbered" id="function-properties-final-review">Function
 properties final review</h1>
 <p>The set of linked lists of natural numbers <span

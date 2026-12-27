@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.10.2" />
+  <meta name="generator" content="pandoc 3.15" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <title>Week2</title>
   <style>
@@ -11,7 +11,10 @@
     */
     html {
       color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
       background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
     }
     body {
       margin: 0 auto;
@@ -34,30 +37,11 @@
         font-size: 1.8em;
       }
     }
-    @media print {
-      html {
-        background-color: white;
-      }
-      body {
-        background-color: transparent;
-        color: black;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
-    }
     p {
       margin: 1em 0;
     }
-    a {
-      color: #1a1a1a;
-    }
-    a:visited {
-      color: #1a1a1a;
+    a, a:visited {
+      color: inherit;
     }
     img {
       max-width: 100%;
@@ -86,8 +70,11 @@
     blockquote {
       margin: 1em 0 1em 1.7em;
       padding-left: 1em;
-      border-left: 2px solid #e6e6e6;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
       color: #606060;
+      color: light-dark(#606060, #b6b6b6);
     }
     code {
       white-space: pre-wrap;
@@ -111,7 +98,7 @@
     }
     hr {
       border: none;
-      border-top: 1px solid #1a1a1a;
+      border-top: 1px solid currentColor;
       height: 1px;
       margin: 1em 0;
     }
@@ -128,11 +115,11 @@
     }
     tbody {
       margin-top: 0.5em;
-      border-top: 1px solid #1a1a1a;
-      border-bottom: 1px solid #1a1a1a;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
     }
     th {
-      border-top: 1px solid #1a1a1a;
+      border-top: 1px solid currentColor;
       padding: 0.25em 0.5em 0.25em 0.5em;
     }
     td {
@@ -154,7 +141,34 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -243,27 +257,32 @@ Superman, Wicked, KPop Demon Hunters, A Minecraft Movie as the set <span
 class="math inline">\(\{-1,0,1\}^4\)</span> . One function that compares
 pairs of ratings is <span class="math display">\[d_0: \{-1,0,1\}^4
 \times \{-1,0,1\}^4 \to \mathbb{R}\]</span> given by <span
-class="math display">\[d_0 (~(~ (x_1, x_2, x_3, x_4), (y_1, y_2, y_3,
-y_4) ~) ~) = \sqrt{ (x_1 - y_1)^2 + (x_2 - y_2)^2 + (x_3 -y_3)^2 + (x_4
--y_4)^2}\]</span></p>
+class="math display">\[
+d_0 (~(~ (x_1, x_2, x_3, x_4), (y_1, y_2, y_3, y_4) ~) ~) = \sqrt{ (x_1
+- y_1)^2 + (x_2 - y_2)^2 + (x_3 -y_3)^2 + (x_4 -y_4)^2}
+\]</span></p>
 <p>Notice: any ordered pair of ratings is an okay input to <span
 class="math inline">\(d_0\)</span>.</p>
-<p>Notice: there are (at most) <span class="math display">\[(3 \cdot 3
-\cdot 3 \cdot 3)\cdot (3 \cdot 3 \cdot 3 \cdot 3) = 3^8 = 6561\]</span>
-many pairs of ratings. There are therefore lots and lots of real numbers
-that are not the output of <span class="math inline">\(d_0\)</span>.</p>
+<p>Notice: there are (at most) <span class="math display">\[
+(3 \cdot 3 \cdot 3 \cdot 3)\cdot (3 \cdot 3 \cdot 3 \cdot 3) = 3^8 =
+6561
+\]</span> many pairs of ratings. There are therefore lots and lots of
+real numbers that are not the output of <span
+class="math inline">\(d_0\)</span>.</p>
 <p>Recall: RNA is made up of strands of four different bases that encode
 genomic information in specific ways.<br />
 The bases are elements of the set <span class="math inline">\(B  =
 \{\texttt{A}, \texttt{C}, \texttt{U}, \texttt{G}\}\)</span>. The set of
 RNA strands <span class="math inline">\(S\)</span> is defined
-(recursively) by: <span class="math display">\[\begin{array}{ll}
+(recursively) by: <span class="math display">\[
+\begin{array}{ll}
 \textrm{Basis Step: } &amp; \texttt{A}\in S, \texttt{C}\in S,
 \texttt{U}\in S, \texttt{G}\in S \\
 \textrm{Recursive Step: } &amp; \textrm{If } s \in S\textrm{ and }b \in
 B \textrm{, then }sb \in S
-\end{array}\]</span> where <span class="math inline">\(sb\)</span> is
-string concatenation.</p>
+\end{array}
+\]</span> where <span class="math inline">\(sb\)</span> is string
+concatenation.</p>
 <p><span><strong>Pro-tip</strong></span>: informal definitions sometime
 use <span class="math inline">\(\cdots\)</span> to indicate “continue
 the pattern”. Often, to make this pattern precise we use recursive
@@ -425,13 +444,15 @@ class="math inline">\(1\)</span> and <span
 class="math inline">\(n\)</span> a positive integer, the
 <span><strong>base <span class="math inline">\(b\)</span> expansion of
 <span class="math inline">\(n\)</span></strong></span> is <span
-class="math display">\[(a_{k-1} \cdots a_1 a_0)_b\]</span> where <span
-class="math inline">\(k\)</span> is a positive integer, <span
-class="math inline">\(a_0, a_1, \ldots, a_{k-1}\)</span> are (symbols
-for) nonnegative integers less than <span
+class="math display">\[
+(a_{k-1} \cdots a_1 a_0)_b
+\]</span> where <span class="math inline">\(k\)</span> is a positive
+integer, <span class="math inline">\(a_0, a_1, \ldots, a_{k-1}\)</span>
+are (symbols for) nonnegative integers less than <span
 class="math inline">\(b\)</span>, <span class="math inline">\(a_{k-1}
-\neq  0\)</span>, and <span class="math display">\[n =  \sum_{i=0}^{k-1}
-a_{i} b^{i}\]</span></p>
+\neq  0\)</span>, and <span class="math display">\[
+n =  \sum_{i=0}^{k-1} a_{i} b^{i}
+\]</span></p>
 <p>Notice: <span><em>The base <span class="math inline">\(b\)</span>
 expansion of a positive integer <span class="math inline">\(n\)</span>
 is a string over the alphabet <span class="math inline">\(\{x \in
@@ -523,10 +544,13 @@ numerical values <span class="math inline">\((A)_{16} =
 descriptions like pseudocode or fully executable programs.</p>
 <p>Sometimes, we can define algorithms whose output matches the rule for
 a function we already care about. Consider the (integer) logarithm
-function <span class="math display">\[logb  : \{b \in \mathbb{Z} \mid b
-&gt;1 \}  \times \mathbb{Z}^+ ~~\to~~ \mathbb{N}\]</span> defined by
-<span class="math display">\[logb (~ (b,n)~) =  \text{greatest integer }
-y \text{ so that } b^y  \text{ is less than or equal to } n\]</span></p>
+function <span class="math display">\[
+logb  : \{b \in \mathbb{Z} \mid b &gt;1 \}  \times \mathbb{Z}^+ ~~\to~~
+\mathbb{N}
+\]</span> defined by <span class="math display">\[
+logb (~ (b,n)~) =  \text{greatest integer } y \text{ so that }
+b^y  \text{ is less than or equal to } n
+\]</span></p>
 <div class="algorithm">
 <p>procedure <span class="math inline">\(logb\)</span>(<span
 class="math inline">\(b\)</span>,<span class="math inline">\(n\)</span>:
@@ -688,11 +712,13 @@ class="math inline">\(\underline{\phantom{\hspace{1in}}}\)</span>,   the
 <span><strong>base <span class="math inline">\(b\)</span> fixed-width
 <span class="math inline">\(w\)</span> expansion of <span
 class="math inline">\(n\)</span></strong></span> is <span
-class="math display">\[(a_{w-1} \cdots a_1 a_0)_{b,w}\]</span> where
-<span class="math inline">\(a_0, a_1, \ldots, a_{w-1}\)</span> are
-nonnegative integers less than <span class="math inline">\(b\)</span>
-and <span class="math display">\[n =  \sum_{i=0}^{w-1} a_{i}
-b^{i}\]</span></p>
+class="math display">\[
+(a_{w-1} \cdots a_1 a_0)_{b,w}
+\]</span> where <span class="math inline">\(a_0, a_1, \ldots,
+a_{w-1}\)</span> are nonnegative integers less than <span
+class="math inline">\(b\)</span> and <span class="math display">\[
+n =  \sum_{i=0}^{w-1} a_{i} b^{i}
+\]</span></p>
 <div class="center">
 <table>
 <tbody>
